@@ -802,6 +802,8 @@ input[type="date"].input {
 .rep-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
 .rep-kpi{background:var(--card-soft);border-radius:11px;padding:8px 3px;text-align:center;min-width:0}
 .rep-kpi b{display:block;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rep-kpi b.long{font-size:11px;letter-spacing:-0.3px}
+@media (max-width:370px){.rep-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .rep-kpi span{font-size:10px;color:var(--muted)}
 .rep-list{margin-top:9px;border-top:1px dashed var(--line);padding-top:4px}
 .rep-row{display:flex;align-items:center;gap:7px;padding:7px 2px;border-bottom:1px solid var(--line);cursor:pointer}
@@ -838,7 +840,7 @@ body.locked .app-shell,body.locked .fab,body.locked .bottom-nav{display:none!imp
 .hero-lock{position:absolute;top:12px;right:12px;z-index:2;border:none;background:rgba(255,255,255,0.18);color:#fff;width:34px;height:34px;border-radius:11px;font-size:15px;cursor:pointer}
 
 </style>
-<meta name="mg-build" content="20261207234930">
+<meta name="mg-build" content="20261208000148">
 </head>
 <body>
 
@@ -1619,7 +1621,7 @@ function el(id){ return document.getElementById(id); }
   function openFoodPanel() {
     state.formFood = { name: '', type: '', menu: '', rating: 0, memo: '', addr: '', url: '', phone: '', lat: null, lng: null };
     document.getElementById('foodPanel').style.display = 'block';
-    document.getElementById('foodManual').style.display = 'none';
+    document.getElementById('foodManual').style.display = 'block';
     document.getElementById('foodQuery').value = '';
     document.getElementById('foodResults').innerHTML = '';
     document.getElementById('foodOpenBtn').style.display = 'none';
@@ -2212,7 +2214,7 @@ function el(id){ return document.getElementById(id); }
     var kpis = '<div class="rep-kpis">' +
       '<div class="rep-kpi"><b class="mono">' + list.length + '</b><span>산행</span></div>' +
       '<div class="rep-kpi"><b class="mono">' + (Math.round(dist * 10) / 10) + '</b><span>거리 km</span></div>' +
-      '<div class="rep-kpi"><b class="mono">' + durTxt + '</b><span>소요 시간</span></div>' +
+      '<div class="rep-kpi"><b class="mono' + (durTxt.length >= 6 ? ' long' : '') + '">' + durTxt + '</b><span>소요 시간</span></div>' +
       '<div class="rep-kpi"><b class="mono">' + (maxElev ? maxElev : '-') + '</b><span>최고 고도</span></div>' +
     '</div>';
 
