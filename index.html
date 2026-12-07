@@ -818,6 +818,7 @@ input[type="date"].input {
 .rep-bar span{font-size:9px;color:var(--muted);line-height:1}
 .rep-bar.on span{color:var(--green-deep);font-weight:700}
 .rep-hint{font-size:10.5px;color:var(--muted);text-align:center;margin:7px 0 0}
+.rep-total{font-size:11.5px;color:var(--green-deep);background:var(--green-soft);border-radius:9px;padding:6px 9px;margin:8px 0 0;text-align:center}
 
 /* ── 암호 잠금 ── */
 .lockwrap{display:none;position:fixed;inset:0;z-index:200;background:var(--bg);align-items:center;justify-content:center;padding:24px;overflow-y:auto}
@@ -837,7 +838,7 @@ body.locked .app-shell,body.locked .fab,body.locked .bottom-nav{display:none!imp
 .hero-lock{position:absolute;top:12px;right:12px;z-index:2;border:none;background:rgba(255,255,255,0.18);color:#fff;width:34px;height:34px;border-radius:11px;font-size:15px;cursor:pointer}
 
 </style>
-<meta name="mg-build" content="20261207234610">
+<meta name="mg-build" content="20261207234811">
 </head>
 <body>
 
@@ -1153,6 +1154,7 @@ body.locked .app-shell,body.locked .fab,body.locked .bottom-nav{display:none!imp
       <div class="rep-strip-wrap">
         <div class="rep-strip" id="repStrip"></div>
       </div>
+      <p class="rep-total" id="repTotal" style="display:none;"></p>
       <p class="rep-hint">옆으로 밀거나 연·월을 골라서 넘겨 보세요</p>
     </div>
 
@@ -2140,9 +2142,15 @@ function el(id){ return document.getElementById(id); }
   }
 
   function shiftReport(delta) {
-    var parts = reportYM().split('-');
-    var d = new Date(Number(parts[0]), Number(parts[1]) - 1 + delta, 1);
-    state.reportYM = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
+    var cur = reportYM();
+    var y0 = Number(cur.slice(0, 4));
+    var m0 = cur.length >= 7 ? Number(cur.slice(5, 7)) : 0;
+    var d;
+    if (m0) d = new Date(y0, m0 - 1 + delta, 1);
+    else d = new Date(y0 + delta, 0, 1);
+    state.reportYM = m0
+      ? d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0')
+      : String(d.getFullYear());
     renderReport();
   }
 
@@ -2157,7 +2165,8 @@ function el(id){ return document.getElementById(id); }
 
   function renderReport() {
     var ym = reportYM();
-    var y = Number(ym.slice(0, 4)), mo = Number(ym.slice(5, 7));
+    var y = Number(ym.slice(0, 4));
+    var mo = ym.length >= 7 ? Number(ym.slice(5, 7)) : 0;
     var ySel = document.getElementById('repYear');
     var mSel = document.getElementById('repMonth');
 
@@ -2177,14 +2186,17 @@ function el(id){ return document.getElementById(id); }
       }
     }
     if (mSel && !mSel.options.length) {
-      var optsM = '';
+      var optsM = '<option value="">해당없음</option>';
       for (var mm = 1; mm <= 12; mm++) optsM += '<option value="' + mm + '">' + mm + '월</option>';
       mSel.innerHTML = optsM;
     }
     if (ySel) ySel.value = String(y);
-    if (mSel) mSel.value = String(mo);
+    if (mSel) mSel.value = mo ? String(mo) : '';
 
-    var list = state.hikes.filter(function(h) { return (h.date || '').slice(0, 7) === ym; });
+    var list = state.hikes.filter(function(h) {
+      var d0 = h.date || '';
+      return mo ? d0.slice(0, 7) === ym : d0.slice(0, 4) === String(y);
+    });
     var dist = 0, minutes = 0, maxElev = 0;
     list.forEach(function(h) {
       dist += Number(h.dist || 0);
@@ -2215,7 +2227,7 @@ function el(id){ return document.getElementById(id); }
     }).join('');
 
     var body = document.getElementById('repBody');
-    body.innerHTML = '<div class="rep-month">' + y + '년 ' + mo + '월</div>' + kpis +
+    body.innerHTML = '<div class="rep-month">' + y + '년 ' + (mo ? mo + '월' : '전체') + '</div>' + kpis +
       (rows ? '<div class="rep-list">' + rows + '</div>' : '<div class="empty-state" style="padding:14px;">이 달에는 산행 기록이 없어요.</div>');
     body.querySelectorAll('.rep-row[data-hike-id]').forEach(function(row) {
       row.addEventListener('click', function() {
@@ -2252,6 +2264,16 @@ function el(id){ return document.getElementById(id); }
         renderReport();
       });
     });
+
+    var totalEl = document.getElementById('repTotal');
+    if (totalEl) {
+      if (!mo) {
+        totalEl.style.display = 'block';
+        totalEl.innerHTML = '연간 합산 · <b>' + list.length + '회</b> · ' + (Math.round(dist * 10) / 10) + 'km · ' + durTxt;
+      } else {
+        totalEl.style.display = 'none';
+      }
+    }
   }
 
   function renderStatsAndGear() {
@@ -2651,13 +2673,13 @@ function el(id){ return document.getElementById(id); }
   document.getElementById('repPrev').addEventListener('click', function() { shiftReport(-1); });
   document.getElementById('repNext').addEventListener('click', function() { shiftReport(1); });
   document.getElementById('repYear').addEventListener('change', function(e) {
-    var parts = reportYM().split('-');
-    state.reportYM = e.target.value + '-' + parts[1];
+    var ymv = reportYM();
+    state.reportYM = ymv.length >= 7 ? e.target.value + '-' + ymv.slice(5, 7) : String(e.target.value);
     renderReport();
   });
   document.getElementById('repMonth').addEventListener('change', function(e) {
-    var parts = reportYM().split('-');
-    state.reportYM = parts[0] + '-' + String(e.target.value).padStart(2, '0');
+    var y0 = reportYM().slice(0, 4);
+    state.reportYM = e.target.value ? y0 + '-' + String(e.target.value).padStart(2, '0') : y0;
     renderReport();
   });
   (function() {
