@@ -1,0 +1,2715 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>몽글 산행수첩</title>
+<style>
+:root {
+  --bg: #FBF9F2;
+  --card: #FFFFFF;
+  --card-soft: #F3F0E4;
+  --ink: #2B332C;
+  --muted: #707B72;
+  --line: #E3DFCE;
+  --green: #2F7A57;
+  --green-deep: #1E543B;
+  --green-soft: #E4F2EA;
+  --coral: #E97852;
+  --coral-soft: #FDECE6;
+  --ochre: #E8A938;
+  --ochre-soft: #FDF4DD;
+  --sky: #4D8EC7;
+  --sky-soft: #E6F1FA;
+  --danger: #D14949;
+  --shadow: 0 4px 16px rgba(43, 51, 44, 0.06);
+  --radius: 18px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #171D19;
+    --card: #212A24;
+    --card-soft: #2A352D;
+    --ink: #EEF2ED;
+    --muted: #9AA89D;
+    --line: #344138;
+    --green: #4CA87C;
+    --green-deep: #6BC498;
+    --green-soft: #223B2E;
+    --coral: #F28C6A;
+    --coral-soft: #3D2822;
+    --ochre: #F0BC56;
+    --ochre-soft: #3A321F;
+    --sky: #6BA6DB;
+    --sky-soft: #223344;
+    --danger: #E86B6B;
+    --shadow: 0 4px 18px rgba(0, 0, 0, 0.28);
+  }
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body {
+  margin: 0; padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+  line-height: 1.45;
+  overflow-x: hidden;
+}
+
+.title-font { font-family: 'Jua', 'Pretendard', sans-serif; font-weight: 400; }
+.mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace; font-variant-numeric: tabular-nums; }
+
+.app-shell {
+  max-width: 780px;
+  margin: 0 auto;
+  min-height: 100vh;
+  padding: 12px 14px calc(86px + env(safe-area-inset-bottom));
+}
+
+/* Header Banner */
+.hero {
+  position: relative;
+  background: linear-gradient(135deg, #2F7A57 0%, #489770 100%);
+  color: #FFFFFF;
+  border-radius: 22px;
+  padding: 16px 18px 14px;
+  overflow: hidden;
+  box-shadow: 0 8px 22px rgba(47, 122, 87, 0.22);
+  margin-bottom: 14px;
+}
+.hero-bg-svg {
+  position: absolute;
+  right: -8px;
+  bottom: -6px;
+  width: 170px;
+  height: 98px;
+  opacity: 0.92;
+  pointer-events: none;
+}
+.hero-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  position: relative;
+  z-index: 1;
+}
+.hero-mascot {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  background: rgba(255,255,255,0.2);
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(4px);
+}
+.hero-title {
+  margin: 0;
+  font-size: 22px;
+  letter-spacing: -0.2px;
+}
+.hero-sub {
+  margin: 1px 0 0;
+  font-size: 12.5px;
+  opacity: 0.9;
+}
+.hero-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 14px;
+  position: relative;
+  z-index: 1;
+}
+.hstat {
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 13px;
+  padding: 8px 6px;
+  text-align: center;
+  backdrop-filter: blur(4px);
+}
+.hstat-val {
+  font-size: 15px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.hstat-lbl {
+  font-size: 11px;
+  opacity: 0.88;
+  margin-top: 1px;
+}
+
+/* Cards */
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 14px;
+  box-shadow: var(--shadow);
+  margin-bottom: 12px;
+}
+.card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  gap: 8px;
+}
+.card-title {
+  margin: 0;
+  font-size: 17px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Buttons & Chips */
+.btn {
+  border: none;
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-family: inherit;
+  transition: transform 0.1s ease, opacity 0.15s ease;
+}
+.btn:active { transform: scale(0.97); }
+.btn-primary { background: var(--green); color: #fff; }
+.btn-coral { background: var(--coral); color: #fff; }
+.btn-soft { background: var(--card-soft); color: var(--ink); }
+.btn-danger { background: var(--danger); color: #fff; }
+.btn-sm { padding: 6px 10px; font-size: 12.5px; border-radius: 10px; }
+.btn-full { width: 100%; }
+
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.chip {
+  border: 1px solid var(--line);
+  background: var(--card-soft);
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 6px 11px;
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.12s ease;
+}
+.chip.active {
+  background: var(--green);
+  border-color: var(--green);
+  color: #fff;
+  font-weight: 600;
+}
+
+/* Calendar */
+.cal-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+.cal-month-label {
+  font-size: 17px;
+  font-weight: 700;
+}
+.cal-arrows { display: flex; gap: 6px; align-items: center; }
+.icon-btn {
+  width: 32px; height: 32px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--card-soft);
+  color: var(--ink);
+  font-size: 16px;
+  cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+  text-align: center;
+}
+.cal-dow {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--muted);
+  padding: 4px 0;
+}
+.cal-dow.sun { color: var(--coral); }
+.cal-dow.sat { color: var(--sky); }
+.cal-cell {
+  min-height: 46px;
+  border-radius: 12px;
+  padding: 4px 2px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  border: 1.5px solid transparent;
+  transition: background 0.12s ease;
+}
+.cal-cell:hover { background: var(--card-soft); }
+.cal-cell.other { opacity: 0.32; }
+.cal-cell.today .cal-num {
+  background: var(--ochre-soft);
+  color: var(--ink);
+  font-weight: 700;
+}
+.cal-cell.selected {
+  border-color: var(--green);
+  background: var(--green-soft);
+}
+.cal-num {
+  width: 24px; height: 24px;
+  border-radius: 999px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12.5px;
+  font-weight: 500;
+}
+.cal-dots {
+  display: flex;
+  gap: 2px;
+  margin-top: 2px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.cal-mtn-badge {
+  font-size: 12px;
+  line-height: 1;
+}
+
+/* Hike List Item */
+.hike-item {
+  display: flex;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 15px;
+  background: var(--card-soft);
+  border: 1px solid var(--line);
+  margin-bottom: 9px;
+  cursor: pointer;
+  align-items: center;
+}
+.hike-item:last-child { margin-bottom: 0; }
+.hike-thumb {
+  width: 56px; height: 56px;
+  border-radius: 13px;
+  background: var(--green-soft);
+  color: var(--green);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 26px;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+.hike-thumb img {
+  width: 100%; height: 100%; object-fit: cover;
+}
+.hike-body { flex: 1; min-width: 0; }
+.hike-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.hike-name {
+  font-weight: 700;
+  font-size: 15px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.hike-date {
+  font-size: 11.5px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.hike-course {
+  font-size: 12.5px;
+  color: var(--muted);
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.hike-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 6px;
+}
+.pill {
+  font-size: 11px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  white-space: nowrap;
+}
+.pill.green { background: var(--green-soft); border-color: transparent; color: var(--green-deep); font-weight: 600; }
+.pill.coral { background: var(--coral-soft); border-color: transparent; color: var(--coral); font-weight: 600; }
+
+/* Forms */
+.field { margin-bottom: 12px; min-width: 0; }
+.field-label {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--muted);
+  margin-bottom: 5px;
+}
+.input, .textarea, .select {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  border: 1.5px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-size: 14px;
+  font-family: inherit;
+  outline: none;
+}
+input[type="date"].input {
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
+}
+.input:focus, .textarea:focus, .select:focus {
+  border-color: var(--green);
+}
+.textarea { min-height: 76px; resize: vertical; }
+.row-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.row-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.photo-preview-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+.photo-box {
+  position: relative;
+  width: 72px; height: 72px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+}
+.photo-box img { width: 100%; height: 100%; object-fit: cover; }
+.photo-del {
+  position: absolute;
+  top: 3px; right: 3px;
+  width: 20px; height: 20px;
+  border-radius: 999px;
+  border: none;
+  background: rgba(0,0,0,0.65);
+  color: #fff;
+  font-size: 12px;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+}
+
+/* Mountain Encyclopedia */
+.progress-wrap {
+  background: var(--card-soft);
+  border-radius: 999px;
+  height: 12px;
+  overflow: hidden;
+  margin: 8px 0 6px;
+}
+.progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--green), var(--ochre));
+  border-radius: 999px;
+  transition: width 0.3s ease;
+}
+.mtn-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+@media (min-width: 560px) {
+  .mtn-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.mtn-card {
+  position: relative;
+  background: var(--card-soft);
+  border: 1.5px solid var(--line);
+  border-radius: 15px;
+  padding: 11px;
+  cursor: pointer;
+  transition: transform 0.1s ease;
+}
+.mtn-card:active { transform: scale(0.98); }
+.mtn-card.done {
+  background: var(--green-soft);
+  border-color: var(--green);
+}
+.mtn-stamp {
+  position: absolute;
+  top: 8px; right: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--green);
+  color: #fff;
+  transform: rotate(-6deg);
+}
+.mtn-title { font-weight: 700; font-size: 14.5px; margin-bottom: 2px; }
+.mtn-meta { font-size: 11.5px; color: var(--muted); }
+
+/* Stats Bars */
+.bar-scroll {
+  overflow-x: auto;
+  padding-bottom: 6px;
+}
+.bar-chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  min-height: 130px;
+  padding-top: 18px;
+}
+.bar-col {
+  min-width: 36px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+.bar-val { font-size: 10.5px; color: var(--muted); white-space: nowrap; }
+.bar-fill {
+  width: 22px;
+  border-radius: 8px 8px 4px 4px;
+  background: linear-gradient(180deg, var(--green), #62B189);
+  min-height: 4px;
+}
+.bar-lbl { font-size: 11px; color: var(--muted); white-space: nowrap; }
+
+/* Gear Checklist */
+.gear-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 10px;
+  border-radius: 12px;
+  background: var(--card-soft);
+  margin-bottom: 6px;
+  cursor: pointer;
+}
+.gear-row.checked { opacity: 0.62; }
+.gear-row.checked .gear-text { text-decoration: line-through; }
+.gear-box {
+  width: 22px; height: 22px;
+  border-radius: 7px;
+  border: 2px solid var(--green);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px;
+  color: #fff;
+  flex-shrink: 0;
+}
+.gear-row.checked .gear-box { background: var(--green); }
+.gear-text { flex: 1; font-size: 13.5px; }
+.gear-del {
+  background: none; border: none; color: var(--muted); font-size: 15px; cursor: pointer; padding: 2px 6px;
+}
+
+/* Bottom Navigation */
+.bottom-nav {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  background: var(--card);
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-around;
+  padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+  z-index: 50;
+  box-shadow: 0 -4px 16px rgba(0,0,0,0.05);
+}
+.nav-btn {
+  border: none;
+  background: none;
+  color: var(--muted);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  font-size: 10.5px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 4px 6px;
+  border-radius: 12px;
+  font-family: inherit;
+}
+.nav-btn .ico { font-size: 20px; line-height: 1.1; }
+.nav-btn.active { color: var(--green); background: var(--green-soft); }
+
+/* Floating Add */
+.fab {
+  position: fixed;
+  right: 16px;
+  bottom: calc(74px + env(safe-area-inset-bottom));
+  width: 52px; height: 52px;
+  border-radius: 999px;
+  border: none;
+  background: var(--coral);
+  color: #fff;
+  font-size: 26px;
+  box-shadow: 0 6px 18px rgba(233, 120, 82, 0.38);
+  cursor: pointer;
+  z-index: 45;
+  display: flex; align-items: center; justify-content: center;
+}
+
+/* Modal */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 26, 22, 0.52);
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+  z-index: 100;
+  padding: 12px;
+}
+.modal-backdrop.open { display: flex; }
+.modal-sheet {
+  width: 100%;
+  max-width: 620px;
+  max-height: 88vh;
+  overflow-y: auto;
+  background: var(--card);
+  border-radius: 22px;
+  padding: 18px 16px calc(18px + env(safe-area-inset-bottom));
+  box-shadow: 0 12px 36px rgba(0,0,0,0.28);
+}
+.modal-head {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 12px;
+}
+.modal-close {
+  width: 32px; height: 32px; border-radius: 999px;
+  border: none; background: var(--card-soft); color: var(--ink);
+  font-size: 16px; cursor: pointer;
+}
+.empty-state {
+  text-align: center;
+  padding: 26px 14px;
+  color: var(--muted);
+  font-size: 13.5px;
+}
+.toast {
+  position: fixed;
+  top: 16px; left: 50%;
+  transform: translateX(-50%) translateY(-80px);
+  background: var(--ink);
+  color: var(--bg);
+  padding: 9px 16px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  z-index: 200;
+  transition: transform 0.22s ease;
+  pointer-events: none;
+}
+.toast.show { transform: translateX(-50%) translateY(0); }
+
+/* Editable option chips */
+.field-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 5px;
+  min-width: 0;
+}
+.field-label-row .field-label { margin-bottom: 0; }
+.opt-edit {
+  border: none;
+  background: none;
+  color: var(--green);
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+  padding: 2px 6px;
+  border-radius: 8px;
+  white-space: nowrap;
+}
+.opt-edit:active { background: var(--green-soft); }
+.opt-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 11px;
+  border-radius: 11px;
+  background: var(--card-soft);
+  margin-bottom: 6px;
+  font-size: 13.5px;
+}
+.opt-row span { flex: 1; min-width: 0; }
+.opt-del {
+  background: none; border: none; color: var(--muted);
+  font-size: 15px; cursor: pointer; padding: 2px 6px;
+}
+
+/* Restaurant notes */
+.food-card, .food-group {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 11px 12px;
+  background: var(--card-soft);
+  margin-bottom: 8px;
+}
+.food-group { background: var(--card); }
+.food-card-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.food-name {
+  font-weight: 700;
+  font-size: 14px;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.food-meta { font-size: 12px; color: var(--muted); margin-top: 3px; }
+.stars { color: var(--ochre); font-size: 13px; letter-spacing: 0.5px; white-space: nowrap; }
+.stars .off { color: var(--line); }
+.food-actions { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+.food-actions a { text-decoration: none; }
+.place-result {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  text-align: left;
+  width: 100%;
+  border: 1px solid var(--line);
+  background: var(--card);
+  border-radius: 12px;
+  padding: 9px 11px;
+  margin-bottom: 6px;
+  cursor: pointer;
+  font-family: inherit;
+  color: var(--ink);
+}
+.place-result:active { background: var(--green-soft); }
+.place-result .pr-name { font-weight: 700; font-size: 13.5px; }
+.place-result .pr-meta { font-size: 11.5px; color: var(--muted); }
+.panel {
+  border: 1.5px dashed var(--line);
+  border-radius: 14px;
+  padding: 12px;
+  margin-top: 8px;
+  background: var(--bg);
+}
+.spin {
+  display: inline-block;
+  width: 12px; height: 12px;
+  border: 2px solid var(--line);
+  border-top-color: var(--green);
+  border-radius: 50%;
+  animation: sp 0.7s linear infinite;
+  vertical-align: -2px;
+}
+@keyframes sp { to { transform: rotate(360deg); } }
+.star-pick { display: flex; gap: 4px; }
+.star-pick button {
+  background: none;
+  border: none;
+  font-size: 25px;
+  color: var(--line);
+  cursor: pointer;
+  padding: 0 2px;
+  line-height: 1;
+  font-family: inherit;
+}
+.star-pick button.on { color: var(--ochre); }
+
+/* Course evaluation scores */
+.score-group { margin-bottom: 10px; }
+.score-group:last-child { margin-bottom: 0; }
+.score-group-title {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--muted);
+  margin: 0 0 4px;
+}
+.score-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 0;
+}
+.score-label { flex: 1; font-size: 13px; min-width: 0; }
+.score-btns { display: flex; gap: 4px; flex-shrink: 0; }
+.score-btns button {
+  width: 30px; height: 30px;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  padding: 0;
+}
+.score-btns button.on {
+  background: var(--green);
+  border-color: var(--green);
+  color: #fff;
+}
+.score-avg { font-size: 12px; color: var(--muted); font-weight: 600; }
+
+.view { display: none; }
+.view.active { display: block; }
+
+/* ── 암호 잠금 ── */
+.lockwrap{display:none;position:fixed;inset:0;z-index:200;background:var(--bg);align-items:center;justify-content:center;padding:24px;overflow-y:auto}
+body.locked .lockwrap{display:flex}
+body.locked .app-shell,body.locked .fab,body.locked .bottom-nav{display:none!important}
+.lockcard{width:100%;max-width:330px;text-align:center}
+.lockicon{font-size:54px;line-height:1}
+.lockcard h1{font-family:'Jua','Pretendard',sans-serif;font-size:24px;margin:8px 0 4px;font-weight:400}
+#lockMsg{font-size:12.5px;color:var(--muted);margin-bottom:14px}
+.lockinput{width:100%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:11px 12px;font-size:15px;font-family:inherit;margin-bottom:8px;outline:none}
+.lockinput:focus{border-color:var(--green)}
+.lockbtn{margin-top:4px}
+.lockerr{color:var(--danger);font-size:12px;min-height:16px;margin-top:8px}
+.locknote{font-size:10.5px;color:var(--muted);line-height:1.65;margin-top:12px}
+.locktools{margin-top:14px;display:flex;flex-direction:column;gap:10px}
+.locktools button{background:none;border:none;font-size:12px;color:var(--muted);text-decoration:underline;font-family:inherit;cursor:pointer}
+.hero-lock{position:absolute;top:12px;right:12px;z-index:2;border:none;background:rgba(255,255,255,0.18);color:#fff;width:34px;height:34px;border-radius:11px;font-size:15px;cursor:pointer}
+
+</style>
+<meta name="mg-build" content="20261207231300">
+</head>
+<body>
+
+<div class="lockwrap" id="lockWrap">
+  <div class="lockcard">
+    <div class="lockicon">🥾</div>
+    <h1>몽글 산행수첩</h1>
+    <p id="lockMsg">암호를 입력하면 기록이 열려요.</p>
+    <div id="lockSetup" hidden>
+      <input class="lockinput" id="pw1" type="password" placeholder="새 암호 (6자 이상)" autocomplete="new-password">
+      <input class="lockinput" id="pw2" type="password" placeholder="한 번 더 입력" autocomplete="new-password">
+    </div>
+    <div id="lockLogin">
+      <input class="lockinput" id="pw" type="password" placeholder="암호" autocomplete="current-password">
+    </div>
+    <button class="btn btn-primary btn-full lockbtn" id="unlockBtn" type="button">열기</button>
+    <p class="lockerr" id="lockErr"></p>
+    <p class="locknote">기록은 이 기기에 AES-256-GCM으로 암호화되어 저장돼요.<br>서버로 보내지 않고, 암호를 잊으면 되돌릴 수 없어요.</p>
+    <div class="locktools">
+      <button type="button" id="restoreBtn">암호화 백업 파일 열기</button>
+      <button type="button" id="wipeBtn">이 기기의 기록 모두 지우기</button>
+      <input type="file" id="restoreFile" accept=".json,application/json" style="display:none">
+    </div>
+  </div>
+</div>
+
+<div class="app-shell">
+  <!-- Cute Mountain Header -->
+  <header class="hero">
+    <button class="hero-lock" id="lockBtn" type="button" aria-label="잠그기">🔒</button>
+    <svg class="hero-bg-svg" viewBox="0 0 180 100" fill="none" aria-hidden="true">
+      <circle cx="145" cy="24" r="13" fill="#FDE68A" opacity="0.9"/>
+      <path d="M18 100 L64 34 L106 100 Z" fill="#1F5B40" opacity="0.55"/>
+      <path d="M62 100 L114 22 L168 100 Z" fill="#236648" opacity="0.8"/>
+      <path d="M104 37 L114 22 L124 37 L118 35 L114 39 L110 35 Z" fill="#FFFFFF" opacity="0.88"/>
+      <path d="M110 100 L146 50 L182 100 Z" fill="#194B34" opacity="0.85"/>
+    </svg>
+    <div class="hero-top">
+      <div class="hero-mascot" aria-hidden="true">
+        <svg width="32" height="32" viewBox="0 0 40 40" fill="none">
+          <!-- Cute mountain hiker buddy -->
+          <circle cx="20" cy="22" r="12" fill="#FFE8D6"/>
+          <path d="M9 17 C10 9, 30 9, 31 17 Z" fill="#E97852"/>
+          <rect x="7" y="16" width="26" height="3.5" rx="1.75" fill="#F2B84B"/>
+          <circle cx="15.5" cy="22.5" r="1.7" fill="#2B332C"/>
+          <circle cx="24.5" cy="22.5" r="1.7" fill="#2B332C"/>
+          <circle cx="12.5" cy="25" r="2" fill="#F6A6A6" opacity="0.7"/>
+          <circle cx="27.5" cy="25" r="2" fill="#F6A6A6" opacity="0.7"/>
+          <path d="M17.5 25.5 Q20 28 22.5 25.5" stroke="#2B332C" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+        </svg>
+      </div>
+      <div>
+        <h1 class="hero-title title-font">몽글 산행수첩</h1>
+        <p class="hero-sub">한 걸음씩 쌓이는 나만의 산행 기록장</p>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="hstat">
+        <div class="hstat-val mono" id="statCount">0회</div>
+        <div class="hstat-lbl">총 산행</div>
+      </div>
+      <div class="hstat">
+        <div class="hstat-val mono" id="statDist">0km</div>
+        <div class="hstat-lbl">누적 거리</div>
+      </div>
+      <div class="hstat">
+        <div class="hstat-val mono" id="statElev">0m</div>
+        <div class="hstat-lbl">누적 고도</div>
+      </div>
+      <div class="hstat">
+        <div class="hstat-val mono" id="statPeaks">0산</div>
+        <div class="hstat-lbl">다녀온 산</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- VIEW 1: CALENDAR & LOGS -->
+  <section id="view-log" class="view active">
+    <div class="card" id="calCard">
+      <div class="cal-nav">
+        <button class="icon-btn" id="calPrev" aria-label="이전 달">‹</button>
+        <div class="cal-month-label title-font" id="calTitle">2026년 12월</div>
+        <div class="cal-arrows">
+          <button class="btn btn-soft btn-sm" id="calToday">오늘</button>
+          <button class="icon-btn" id="calNext" aria-label="다음 달">›</button>
+        </div>
+      </div>
+      <div class="cal-grid" id="calGrid"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title title-font" id="dayListTitle">🌿 선택한 날의 산행</h2>
+        <button class="btn btn-primary btn-sm" id="addSelectedDayBtn">＋ 이날 기록</button>
+      </div>
+      <div id="dayHikeList"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title title-font">🥾 최근 산행 일지</h2>
+        <span class="mono" style="font-size:12px;color:var(--muted)" id="totalLogBadge">0건</span>
+      </div>
+      <div id="recentHikeList"></div>
+    </div>
+  </section>
+
+  <!-- VIEW 2: ADD / EDIT HIKE -->
+  <section id="view-add" class="view">
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title title-font" id="formTitle">✏️ 새 산행 기록하기</h2>
+        <button class="btn btn-soft btn-sm" id="resetFormBtn" type="button">초기화</button>
+      </div>
+      <input type="hidden" id="fId">
+      <div class="field">
+        <div class="field-label-row">
+          <label class="field-label">어느 산에 다녀왔나요?</label>
+          <button type="button" class="opt-edit" data-opt="mtn">편집</button>
+        </div>
+        <input class="input" id="fMountain" placeholder="예: 북한산, 관악산, 광교산">
+        <div class="chip-row" id="quickMtnChips" style="margin-top:7px;"></div>
+      </div>
+      <div class="field">
+        <label class="field-label">코스 / 들머리 · 날머리</label>
+        <input class="input" id="fCourse" placeholder="예: 북한산성 → 백운대 → 우이동">
+      </div>
+      <div class="row-2">
+        <div class="field">
+          <label class="field-label">산행 날짜</label>
+          <input class="input mono" id="fDate" type="date">
+        </div>
+        <div class="field">
+          <label class="field-label">소요 시간 (분 또는 텍스트)</label>
+          <input class="input" id="fDuration" placeholder="예: 3시간 20분">
+        </div>
+      </div>
+      <div class="row-2">
+        <div class="field">
+          <label class="field-label">거리 (km)</label>
+          <input class="input mono" id="fDist" type="number" step="0.1" min="0" placeholder="예: 8.4">
+        </div>
+        <div class="field">
+          <label class="field-label">고도 / 상승고도 (m)</label>
+          <input class="input mono" id="fElev" type="number" step="10" min="0" placeholder="예: 836">
+        </div>
+      </div>
+      <div class="field">
+        <div class="field-label-row">
+          <label class="field-label">난이도</label>
+          <button type="button" class="opt-edit" data-opt="diff">편집</button>
+        </div>
+        <div class="chip-row" id="diffChips"></div>
+      </div>
+      <div class="field">
+        <div class="field-label-row">
+          <label class="field-label">날씨</label>
+          <button type="button" class="opt-edit" data-opt="weather">편집</button>
+        </div>
+        <div class="chip-row" id="weatherChips"></div>
+      </div>
+      <div class="field">
+        <label class="field-label">🌡️ 기온 (℃)</label>
+        <input class="input mono" id="fTemp" placeholder="예: -3, 12~18" style="max-width:200px;">
+      </div>
+      <div class="field">
+        <div class="field-label-row">
+          <label class="field-label">산행 태그 (여러 개 선택 가능)</label>
+          <button type="button" class="opt-edit" data-opt="tag">편집</button>
+        </div>
+        <div class="chip-row" id="tagChips"></div>
+      </div>
+      <div class="field">
+        <div class="field-label-row">
+          <label class="field-label">👥 함께 간 사람</label>
+          <button type="button" class="opt-edit" data-opt="companion">편집</button>
+        </div>
+        <div class="chip-row" id="companionChips"></div>
+        <div style="display:flex;gap:8px;margin-top:8px;">
+          <input class="input" id="companionInput" placeholder="직접 입력 (예: 수진, 리오)">
+          <button class="btn btn-soft" id="companionAddBtn" type="button" style="white-space:nowrap;">추가</button>
+        </div>
+      </div>
+      <div class="field">
+        <label class="field-label">사진 남기기 (최대 3장)</label>
+        <label class="btn btn-soft btn-full" for="fPhotos" id="photoPickLabel" style="cursor:pointer;">📷 사진 고르기 (0/3)</label>
+        <input id="fPhotos" type="file" accept="image/*" multiple style="display:none;">
+        <div class="photo-preview-row" id="photoPreviewRow"></div>
+      </div>
+      <div class="field">
+        <label class="field-label">메모 / 산행 후기</label>
+        <textarea class="textarea" id="fMemo" placeholder="정상에서 본 풍경, 길 상태, 다음에 챙길 것 등"></textarea>
+      </div>
+      <div class="field">
+        <div class="field-label-row">
+          <label class="field-label">📊 코스 평가 (1~5점)</label>
+          <span class="score-avg" id="scoreAvgText">평균 -</span>
+        </div>
+        <p style="margin:0 0 8px;font-size:11.5px;color:var(--muted)">같은 점수를 한 번 더 누르면 지워져요.</p>
+        <div class="panel" style="margin-top:0;">
+          <div id="scoreRows"></div>
+        </div>
+      </div>
+      <div class="field">
+        <div class="field-label-row">
+          <label class="field-label">🍜 산 아래 맛집 (선택)</label>
+          <button type="button" class="opt-edit" id="foodOpenBtn">＋ 맛집 추가</button>
+        </div>
+        <div id="foodFormList"></div>
+        <div class="panel" id="foodPanel" style="display:none;">
+          <div class="food-add-row" style="display:flex;gap:8px;">
+            <input class="input" id="foodQuery" placeholder="가게 이름 또는 네이버·카카오 지도 링크">
+            <button class="btn btn-primary" id="foodSearchBtn" type="button" style="white-space:nowrap;">불러오기</button>
+          </div>
+          <p style="margin:7px 0 8px;font-size:11.5px;color:var(--muted);line-height:1.45;">네이버지도·카카오맵에서 공유한 링크를 붙여넣거나 가게 이름으로 찾아보세요. 채워진 정보는 고쳐도 돼요.</p>
+          <div id="foodResults"></div>
+          <div id="foodManual" style="display:none;">
+            <div class="field">
+              <label class="field-label">가게 이름</label>
+              <input class="input" id="foodName">
+            </div>
+            <div class="field">
+              <div class="field-label-row">
+                <label class="field-label">종류</label>
+                <button type="button" class="opt-edit" data-opt="food">편집</button>
+              </div>
+              <div class="chip-row" id="foodTypeChips"></div>
+            </div>
+            <div class="field">
+              <label class="field-label">대표 메뉴 / 한 줄</label>
+              <input class="input" id="foodMenu" placeholder="예: 손칼국수 9,000원">
+            </div>
+            <div class="field">
+              <label class="field-label">평점</label>
+              <div class="star-pick" id="foodStars">
+                <button type="button" data-star="1">★</button>
+                <button type="button" data-star="2">★</button>
+                <button type="button" data-star="3">★</button>
+                <button type="button" data-star="4">★</button>
+                <button type="button" data-star="5">★</button>
+              </div>
+            </div>
+            <div class="field">
+              <label class="field-label">주소</label>
+              <input class="input" id="foodAddr">
+            </div>
+            <div class="field">
+              <label class="field-label">메모</label>
+              <input class="input" id="foodMemo" placeholder="예: 하산하고 들르기 좋아요, 웨이팅 20분">
+            </div>
+            <div class="row-2">
+              <button class="btn btn-soft" id="foodCancelBtn" type="button">취소</button>
+              <button class="btn btn-coral" id="foodSaveBtn" type="button">맛집 담기</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <button class="btn btn-primary btn-full" id="saveHikeBtn" type="button">🏔️ 산행 기록 저장하기</button>
+    </div>
+  </section>
+
+  <!-- VIEW 3: PEAK ENCYCLOPEDIA -->
+  <section id="view-peaks" class="view">
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title title-font">🏔️ 명산 도장 깨기</h2>
+        <span class="mono" style="font-weight:700;color:var(--green)" id="peakProgressText">0 / 24</span>
+      </div>
+      <div class="progress-wrap"><div class="progress-bar" id="peakProgressBar" style="width:0%"></div></div>
+      <p style="margin:0;font-size:12px;color:var(--muted)">산행 일지에 산 이름을 남기거나 카드를 눌러 직접 완등 도장을 찍을 수 있어요.</p>
+      <div class="field" style="margin-top:10px;margin-bottom:8px;">
+        <input class="input" id="peakSearch" placeholder="산 이름 또는 지역 검색 (예: 서울, 경기, 설악)">
+      </div>
+      <div class="chip-row" id="peakRegionChips" style="margin-bottom:10px;">
+        <button type="button" class="chip active" data-region="전체">전체</button>
+        <button type="button" class="chip" data-region="수도권">수도권</button>
+        <button type="button" class="chip" data-region="강원">강원</button>
+        <button type="button" class="chip" data-region="충청">충청</button>
+        <button type="button" class="chip" data-region="영남">영남</button>
+        <button type="button" class="chip" data-region="호남·제주">호남·제주</button>
+        <button type="button" class="chip" data-region="완등만">✅ 완등만</button>
+      </div>
+      <div class="mtn-grid" id="mtnGrid"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title title-font">✨ 가고 싶은 산 위시리스트</h2>
+      </div>
+      <div style="display:flex;gap:8px;margin-bottom:10px;">
+        <input class="input" id="wishInput" placeholder="예: 소백산 비로봉, 한라산 백록담">
+        <button class="btn btn-coral" id="addWishBtn" type="button" style="white-space:nowrap;">추가</button>
+      </div>
+      <div id="wishList"></div>
+    </div>
+  </section>
+
+  <!-- VIEW 4: GEAR & STATS -->
+  <section id="view-gear" class="view">
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title title-font">📊 월별 산행 리포트</h2>
+      </div>
+      <div class="bar-scroll">
+        <div class="bar-chart" id="monthlyChart"></div>
+      </div>
+      <div class="row-2" style="margin-top:10px;">
+        <div style="background:var(--card-soft);padding:10px;border-radius:13px;">
+          <div style="font-size:11.5px;color:var(--muted)">최고 고도 기록</div>
+          <div style="font-weight:700;font-size:14px;margin-top:2px;" id="bestElev">-</div>
+        </div>
+        <div style="background:var(--card-soft);padding:10px;border-radius:13px;">
+          <div style="font-size:11.5px;color:var(--muted)">최장 거리 기록</div>
+          <div style="font-weight:700;font-size:14px;margin-top:2px;" id="bestDist">-</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title title-font">🎒 등산 준비물 체크리스트</h2>
+        <button class="btn btn-soft btn-sm" id="resetGearChecksBtn" type="button">체크 풀기</button>
+      </div>
+      <div class="chip-row" id="seasonPresetChips" style="margin-bottom:6px;">
+        <button type="button" class="chip" data-preset="basic">🌿 기본/봄·가을</button>
+        <button type="button" class="chip" data-preset="summer">☀️ 여름 산행</button>
+        <button type="button" class="chip" data-preset="winter">❄️ 겨울 설산</button>
+      </div>
+      <div style="display:flex;gap:6px;margin:0 0 10px;flex-wrap:wrap;">
+        <button type="button" class="opt-edit" data-opt="gear_basic">🌿 기본 편집</button>
+        <button type="button" class="opt-edit" data-opt="gear_summer">☀️ 여름 편집</button>
+        <button type="button" class="opt-edit" data-opt="gear_winter">❄️ 겨울 편집</button>
+      </div>
+      <div style="display:flex;gap:8px;margin-bottom:10px;">
+        <input class="input" id="gearInput" placeholder="준비물 추가 (예: 무릎보호대, 보온병)">
+        <button class="btn btn-primary" id="addGearBtn" type="button" style="white-space:nowrap;">추가</button>
+      </div>
+      <div id="gearList"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title title-font">💾 기록 백업</h2>
+      </div>
+      <p style="margin:0 0 10px;font-size:12.5px;color:var(--muted)">지금까지 저장한 산행 일지와 도장 기록을 JSON 파일로 내려받거나 다시 불러올 수 있어요.</p>
+      <div class="row-2">
+        <button class="btn btn-soft" id="exportJsonBtn" type="button">⬇️ 백업 내보내기</button>
+        <button class="btn btn-soft" id="vaultBtn" type="button">🔐 암호화 백업</button>
+        <label class="btn btn-soft" style="cursor:pointer;">
+          ⬆️ 백업 불러오기
+          <input id="importJsonInput" type="file" accept=".json" style="display:none;">
+        </label>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW 5: FOOD NOTE -->
+  <section id="view-food" class="view">
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title title-font">🍜 다녀온 산 맛집 수첩</h2>
+        <span class="mono" style="font-size:12px;color:var(--muted)" id="foodCountBadge">0곳</span>
+      </div>
+      <input class="input" id="foodSearch" placeholder="가게 이름·메뉴·산 이름 검색" style="margin-bottom:10px;">
+      <div id="foodListView"></div>
+    </div>
+  </section>
+</div>
+
+<button class="fab" id="fabAdd" aria-label="새 산행 기록">＋</button>
+
+<nav class="bottom-nav">
+  <button class="nav-btn active" data-tab="log"><span class="ico">📅</span>산행일지</button>
+  <button class="nav-btn" data-tab="add"><span class="ico">✏️</span>기록하기</button>
+  <button class="nav-btn" data-tab="peaks"><span class="ico">🏔️</span>명산도감</button>
+  <button class="nav-btn" data-tab="food"><span class="ico">🍜</span>맛집</button>
+  <button class="nav-btn" data-tab="gear"><span class="ico">🎒</span>준비·통계</button>'
+</nav>
+
+<!-- Detail / Confirm Modal -->
+<div class="modal-backdrop" id="detailModal">
+  <div class="modal-sheet">
+    <div class="modal-head">
+      <h3 class="card-title title-font" id="modalTitle">산행 상세</h3>
+      <button class="modal-close" id="modalCloseBtn" aria-label="닫기">✕</button>
+    </div>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+window.__staticApp = true;
+var REAL = window.localStorage;
+var mem = {};
+var vkey = null;
+var saveTimer = null;
+var restorePack = null;
+var LS = {
+  get length(){ return Object.keys(mem).length; },
+  key: function(i){ return Object.keys(mem)[i] || null; },
+  getItem: function(k){ return Object.prototype.hasOwnProperty.call(mem, k) ? mem[k] : null; },
+  setItem: function(k, v){ mem[k] = String(v); scheduleSave(); },
+  removeItem: function(k){ delete mem[k]; scheduleSave(); }
+};
+function el(id){ return document.getElementById(id); }
+
+(function() {
+  var MOUNTAINS = [
+    { slug: 'bukhansan', name: '북한산', elev: 836, region: '수도권', tag: '서울 최고봉 백운대' },
+    { slug: 'dobongsan', name: '도봉산', elev: 740, region: '수도권', tag: '자운봉·신선대 암릉' },
+    { slug: 'gwanaksan', name: '관악산', elev: 632, region: '수도권', tag: '연주대·접근성 최고' },
+    { slug: 'cheonggyesan', name: '청계산', elev: 618, region: '수도권', tag: '매봉·옥녀봉 흙길' },
+    { slug: 'gwanggyosan', name: '광교산', elev: 582, region: '수도권', tag: '수원·용인 대표 산' },
+    { slug: 'suraksan', name: '수락산', elev: 638, region: '수도권', tag: '기차바위·주봉' },
+    { slug: 'yongmunsan', name: '용문산', elev: 1157, region: '수도권', tag: '경기 양평 명산' },
+    { slug: 'seoraksan', name: '설악산', elev: 1708, region: '강원', tag: '대청봉·공룡능선' },
+    { slug: 'odaesan', name: '오대산', elev: 1563, region: '강원', tag: '비로봉·전나무숲' },
+    { slug: 'taebaeksan', name: '태백산', elev: 1567, region: '강원', tag: '겨울 상고대 명산' },
+    { slug: 'chiaksan', name: '치악산', elev: 1288, region: '강원', tag: '비로봉 돌탑' },
+    { slug: 'seonjaryeong', name: '선자령', elev: 1157, region: '강원', tag: '백두대간 풍력발전기' },
+    { slug: 'gyeryongsan', name: '계룡산', elev: 845, region: '충청', tag: '천황봉·삼불봉' },
+    { slug: 'songnisan', name: '속리산', elev: 1058, region: '충청', tag: '천왕봉·문장대' },
+    { slug: 'woraksan', name: '월악산', elev: 1097, region: '충청', tag: '영봉·충주호 조망' },
+    { slug: 'sobaeksan', name: '소백산', elev: 1439, region: '충청', tag: '비로봉·연화봉' },
+    { slug: 'jirisan', name: '지리산', elev: 1915, region: '영남', tag: '천왕봉·노고단' },
+    { slug: 'gayasan', name: '가야산', elev: 1430, region: '영남', tag: '상왕봉·해인사' },
+    { slug: 'palgongsan', name: '팔공산', elev: 1192, region: '영남', tag: '비로봉·갓바위' },
+    { slug: 'juwangsan', name: '주왕산', elev: 721, region: '영남', tag: '기암괴석·용추폭포' },
+    { slug: 'deogyusan', name: '덕유산', elev: 1614, region: '호남·제주', tag: '향적봉·곤돌라' },
+    { slug: 'mudeungsan', name: '무등산', elev: 1187, region: '호남·제주', tag: '서석대·입석대' },
+    { slug: 'naejangsan', name: '내장산', elev: 763, region: '호남·제주', tag: '가을 단풍 명소' },
+    { slug: 'hallasan', name: '한라산', elev: 1947, region: '호남·제주', tag: '백록담·남한 최고봉' }
+  ];
+
+  var DEFAULT_OPTS = {
+    diff: ['🌱 가벼움', '🥾 보통', '🔥 빡셈', '🏔️ 도전'],
+    weather: ['☀️ 맑음', '⛅ 구름', '🌬️ 바람', '❄️ 눈', '🌧️ 비'],
+    tag: ['⛰️ 정상완등', '🌲 숲길힐링', '🌅 일출·노을', '🍂 단풍·봄꽃', '❄️ 설산', '🍜 하산뒤풀이'],
+    mtn: ['북한산', '관악산', '청계산', '광교산', '도봉산', '설악산', '한라산', '지리산'],
+    food: ['🍜 국수·칼국수', '🥘 찌개·탕', '🍖 고기·구이', '🍚 한정식', '☕ 카페', '🍧 디저트', '🍶 막걸리·전'],
+    companion: ['혼자', '친구', '연인', '가족', '회사 동료', '반려견'],
+    gear_basic: ['등산화', '등산 스틱', '물 1L 이상', '행동식 (초코바·견과류)', '바람막이 자켓', '보조배터리 & 케이블', '휴지·물티슈·쓰레기봉투', '간단 상비약·밴드'],
+    gear_summer: ['등산화', '기능성 반팔·팔토시', '모자 & 선글라스', '선크림', '얼음물 1.5L + 이온음료', '염분 캔디', '벌레 기피제', '여벌 티셔츠'],
+    gear_winter: ['방수 등산화 & 등산 양말', '아이젠 & 스패츠', '보온병 (따뜻한 물)', '경량 패딩·방풍 자켓', '방한 장갑 & 비니', '핫팩 2~3개', '헤드랜턴', '행동식 & 보조배터리']
+  };
+
+  var OPT_TITLES = {
+    diff: '🥾 난이도 선택지',
+    weather: '☀️ 날씨 선택지',
+    tag: '🏷️ 산행 태그',
+    mtn: '⛰️ 자주 가는 산',
+    food: '🍜 맛집 종류',
+    companion: '👥 동행 선택지',
+    gear_basic: '🌿 기본/봄·가을 준비물',
+    gear_summer: '☀️ 여름 산행 준비물',
+    gear_winter: '❄️ 겨울 설산 준비물'
+  };
+
+  var SCORE_KEYS = ['rock', 'view', 'valley', 'forest', 'eco', 'culture', 'slope', 'surface', 'canopy'];
+  var SCORE_LABELS = {
+    rock: '암석미', view: '유려미', valley: '계곡미', forest: '숲내부 심미성',
+    eco: '생태성', culture: '문화성', slope: '경사도', surface: '노면상태', canopy: '임관울폐도'
+  };
+  var SCORE_GROUPS = [
+    { title: '경관성 · 숲 외부', items: [['rock', '암석미'], ['view', '유려미'], ['valley', '계곡미']] },
+    { title: '경관성 · 숲내부 심미성', items: [['forest', '숲내부 심미성']] },
+    { title: '생태성', items: [['eco', '생태성']] },
+    { title: '문화성', items: [['culture', '문화성']] },
+    { title: '등산로', items: [['slope', '경사도'], ['surface', '노면상태'], ['canopy', '임관울폐도 (그늘)']] }
+  ];
+
+  var todayStr = (function() {
+    var d = new Date();
+    var m = String(d.getMonth() + 1).padStart(2, '0');
+    var day = String(d.getDate()).padStart(2, '0');
+    return d.getFullYear() + '-' + m + '-' + day;
+  })();
+
+  var state = {
+    tab: 'log',
+    calYear: new Date().getFullYear(),
+    calMonth: new Date().getMonth(),
+    selectedDate: todayStr,
+    region: '전체',
+    peakQuery: '',
+    formDiff: '🥾 보통',
+    formWeather: '☀️ 맑음',
+    formTags: [],
+    formPhotos: [],
+    formFoods: [],
+    formFood: {},
+    formCompanions: [],
+    formScores: {},
+    foodQuery: '',
+    opts: {},
+    hikes: [],
+    stamps: {},
+    wishes: [],
+    gears: []
+  };
+
+  function showToast(msg) {
+    var el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(el._t);
+    el._t = setTimeout(function() { el.classList.remove('show'); }, 2200);
+  }
+
+  function loadAll() {
+    var hikes = [], stamps = {}, wishes = [], gears = [];
+    for (var i = 0; i < LS.length; i++) {
+      var k = LS.key(i);
+      if (!k) continue;
+      try {
+        if (k.indexOf('hike_') === 0) {
+          var h = JSON.parse(LS.getItem(k));
+          if (h && h.id) hikes.push(h);
+        } else if (k.indexOf('stamp_') === 0) {
+          var s = JSON.parse(LS.getItem(k));
+          if (s && s.done) stamps[k.slice(6)] = s;
+        } else if (k.indexOf('wish_') === 0) {
+          var w = JSON.parse(LS.getItem(k));
+          if (w && w.id) wishes.push(w);
+        } else if (k.indexOf('gear_') === 0) {
+          var g = JSON.parse(LS.getItem(k));
+          if (g && g.id) gears.push(g);
+        }
+      } catch (e) {}
+    }
+    hikes.sort(function(a, b) { return (b.date || '').localeCompare(a.date || ''); });
+    wishes.sort(function(a, b) { return (b.createdAt || 0) - (a.createdAt || 0); });
+    gears.sort(function(a, b) { return (a.createdAt || 0) - (b.createdAt || 0); });
+    state.hikes = hikes;
+    state.stamps = stamps;
+    state.wishes = wishes;
+    state.gears = gears;
+  }
+
+  function loadOpts() {
+    Object.keys(DEFAULT_OPTS).forEach(function(k) {
+      var arr = null;
+      try { arr = JSON.parse(LS.getItem('opt_' + k) || 'null'); } catch (e) { arr = null; }
+      if (!Array.isArray(arr) || !arr.length) arr = DEFAULT_OPTS[k].slice();
+      state.opts[k] = arr;
+    });
+  }
+
+  function saveOptList(key) {
+    LS.setItem('opt_' + key, JSON.stringify(state.opts[key]));
+    renderOptionChips();
+  }
+
+  function renderOptionChips() {
+    var diffBox = document.getElementById('diffChips');
+    var weatherBox = document.getElementById('weatherChips');
+    var tagBox = document.getElementById('tagChips');
+    var mtnBox = document.getElementById('quickMtnChips');
+    if (!diffBox || !weatherBox || !tagBox || !mtnBox) return;
+    diffBox.innerHTML = state.opts.diff.map(function(v) {
+      return '<button type="button" class="chip" data-diff="' + esc(v) + '">' + esc(v) + '</button>';
+    }).join('');
+    weatherBox.innerHTML = state.opts.weather.map(function(v) {
+      return '<button type="button" class="chip" data-weather="' + esc(v) + '">' + esc(v) + '</button>';
+    }).join('');
+    tagBox.innerHTML = state.opts.tag.map(function(v) {
+      return '<button type="button" class="chip" data-tag="' + esc(v) + '">' + esc(v) + '</button>';
+    }).join('');
+    mtnBox.innerHTML = state.opts.mtn.map(function(v) {
+      return '<button type="button" class="chip" data-qmtn="' + esc(v) + '">' + esc(v) + '</button>';
+    }).join('');
+    var typeBox = document.getElementById('foodTypeChips');
+    if (typeBox) {
+      var cur = (state.formFood && state.formFood.type) || '';
+      typeBox.innerHTML = state.opts.food.map(function(v) {
+        return '<button type="button" class="chip' + (v === cur ? ' active' : '') + '" data-ftype="' + esc(v) + '">' + esc(v) + '</button>';
+      }).join('');
+    }
+    syncFormChips();
+  }
+
+  function scoreAverage(scores) {
+    var vals = SCORE_KEYS.map(function(k) { return Number((scores || {})[k] || 0); }).filter(function(v) { return v > 0; });
+    if (!vals.length) return 0;
+    var sum = 0;
+    vals.forEach(function(v) { sum += v; });
+    return Math.round((sum / vals.length) * 10) / 10;
+  }
+
+  function renderScoreRows() {
+    var box = document.getElementById('scoreRows');
+    if (!box) return;
+    box.innerHTML = SCORE_GROUPS.map(function(g) {
+      return '<div class="score-group">' +
+        '<div class="score-group-title">' + esc(g.title) + '</div>' +
+        g.items.map(function(it) {
+          var key = it[0];
+          var btns = '';
+          for (var v = 1; v <= 5; v++) {
+            btns += '<button type="button" data-score-key="' + key + '" data-score-v="' + v + '">' + v + '</button>';
+          }
+          return '<div class="score-row"><span class="score-label">' + esc(it[1]) + '</span><div class="score-btns">' + btns + '</div></div>';
+        }).join('') +
+      '</div>';
+    }).join('');
+    syncScoreRows();
+  }
+
+  function syncScoreRows() {
+    document.querySelectorAll('#scoreRows [data-score-key]').forEach(function(b) {
+      var key = b.getAttribute('data-score-key');
+      var v = Number(b.getAttribute('data-score-v'));
+      b.classList.toggle('on', Number((state.formScores || {})[key] || 0) === v);
+    });
+    var avgEl = document.getElementById('scoreAvgText');
+    if (avgEl) {
+      var avg = scoreAverage(state.formScores);
+      var rated = SCORE_KEYS.filter(function(k) { return Number((state.formScores || {})[k] || 0) > 0; }).length;
+      avgEl.textContent = avg ? ('평균 ' + avg + '점 · ' + rated + '/' + SCORE_KEYS.length) : '평균 -';
+    }
+  }
+
+  function renderCompanionChips() {
+    var box = document.getElementById('companionChips');
+    if (!box) return;
+    var base = state.opts.companion || [];
+    var extra = state.formCompanions.filter(function(c) { return base.indexOf(c) < 0; });
+    var all = base.concat(extra);
+    box.innerHTML = all.map(function(v) {
+      var on = state.formCompanions.indexOf(v) >= 0;
+      return '<button type="button" class="chip' + (on ? ' active' : '') + '" data-comp="' + esc(v) + '">' + esc(v) + '</button>';
+    }).join('');
+  }
+
+  function openOptionEditor(key) {
+    if (!state.opts[key]) return;
+    document.getElementById('modalTitle').textContent = OPT_TITLES[key] || '⚙️ 옵션 편집';
+    renderOptionEditor(key);
+    document.getElementById('detailModal').classList.add('open');
+  }
+
+  function renderOptionEditor(key) {
+    var list = state.opts[key];
+    var body = document.getElementById('modalBody');
+    body.innerHTML =
+      '<p style="margin:0 0 10px;font-size:12.5px;color:var(--muted)">앱에 나오는 선택지예요. 지우거나 새로 추가할 수 있어요.</p>' +
+      '<div>' + list.map(function(v, i) {
+        return '<div class="opt-row"><span>' + esc(v) + '</span><button type="button" class="opt-del" data-opt-del="' + i + '">✕</button></div>';
+      }).join('') + '</div>' +
+      '<div style="display:flex;gap:8px;margin-top:10px;">' +
+        '<input class="input" id="optNewInput" placeholder="새 항목 (예: 🌊 호수길)">' +
+        '<button class="btn btn-primary" id="optAddBtn" type="button" style="white-space:nowrap;">추가</button>' +
+      '</div>' +
+      '<div class="row-2" style="margin-top:14px;">' +
+        '<button class="btn btn-soft" id="optResetBtn" type="button">기본값으로</button>' +
+        '<button class="btn btn-primary" id="optDoneBtn" type="button">완료</button>' +
+      '</div>';
+
+    body.querySelectorAll('[data-opt-del]').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        if (state.opts[key].length <= 1) { showToast('최소 한 개는 남겨 주세요'); return; }
+        state.opts[key].splice(Number(btn.getAttribute('data-opt-del')), 1);
+        saveOptList(key);
+        renderOptionEditor(key);
+      });
+    });
+    document.getElementById('optAddBtn').addEventListener('click', function() {
+      var input = document.getElementById('optNewInput');
+      var v = input.value.trim();
+      if (!v) return;
+      if (state.opts[key].indexOf(v) >= 0) { showToast('이미 있는 항목이에요'); return; }
+      state.opts[key].push(v);
+      saveOptList(key);
+      renderOptionEditor(key);
+      showToast('추가했어요');
+    });
+    document.getElementById('optNewInput').addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') document.getElementById('optAddBtn').click();
+    });
+    document.getElementById('optResetBtn').addEventListener('click', function() {
+      state.opts[key] = DEFAULT_OPTS[key].slice();
+      saveOptList(key);
+      renderOptionEditor(key);
+      showToast('기본값으로 되돌렸어요');
+    });
+    document.getElementById('optDoneBtn').addEventListener('click', closeModal);
+  }
+
+  function starsHtml(r) {
+    var n = Math.round(Number(r) || 0);
+    if (!n) return '';
+    var s = '';
+    for (var i = 1; i <= 5; i++) s += '<span class="' + (i <= n ? '' : 'off') + '">★</span>';
+    return '<span class="stars">' + s + '</span>';
+  }
+
+  function foodInnerHtml(f) {
+    var metaParts = [];
+    if (f.type) metaParts.push(f.type);
+    if (f.menu) metaParts.push(f.menu);
+    var html = '<div class="food-card-head">' +
+      '<span class="food-name">' + esc(f.name || '') + '</span>' +
+      (f.rating ? '<span class="stars" style="font-size:11.5px;">★ ' + Number(f.rating).toFixed(1) + '</span>' : '') +
+    '</div>';
+    if (metaParts.length) html += '<div class="food-meta">' + esc(metaParts.join(' · ')) + '</div>';
+    if (f.addr) html += '<div class="food-meta">📍 ' + esc(f.addr) + '</div>';
+    if (f.memo) html += '<div class="food-meta">📝 ' + esc(f.memo) + '</div>';
+    var links = '';
+    if (f.url) links += '<a class="btn btn-soft btn-sm" href="' + esc(f.url) + '" target="_blank" rel="noopener">지도</a>';
+    var tel = String(f.phone || '').replace(/[^0-9+]/g, '');
+    if (tel) links += '<a class="btn btn-soft btn-sm" href="tel:' + tel + '">전화</a>';
+    if (!f.url && f.name) links += '<a class="btn btn-soft btn-sm" href="https://map.naver.com/p/search/' + encodeURIComponent(f.name) + '" target="_blank" rel="noopener">네이버지도</a>';
+    if (links) html += '<div class="food-actions">' + links + '</div>';
+    return html;
+  }
+
+  function renderFoodFormList() {
+    var box = document.getElementById('foodFormList');
+    if (!box) return;
+    if (!state.formFoods.length) { box.innerHTML = ''; return; }
+    box.innerHTML = state.formFoods.map(function(f, i) {
+      var metaParts = [];
+      if (f.type) metaParts.push(f.type);
+      if (f.menu) metaParts.push(f.menu);
+      return '<div class="food-card">' +
+        '<div class="food-card-head">' +
+          '<span class="food-name">' + esc(f.name) + '</span>' +
+          (f.rating ? '<span class="stars" style="font-size:11.5px;">★ ' + Number(f.rating).toFixed(1) + '</span>' : '') +
+          '<button type="button" class="gear-del" data-food-del="' + i + '">✕</button>' +
+        '</div>' +
+        (metaParts.length ? '<div class="food-meta">' + esc(metaParts.join(' · ')) + '</div>' : '') +
+        (f.addr ? '<div class="food-meta">📍 ' + esc(f.addr) + '</div>' : '') +
+        (f.memo ? '<div class="food-meta">📝 ' + esc(f.memo) + '</div>' : '') +
+      '</div>';
+    }).join('');
+    box.querySelectorAll('[data-food-del]').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        state.formFoods.splice(Number(btn.getAttribute('data-food-del')), 1);
+        renderFoodFormList();
+      });
+    });
+  }
+
+  function renderFoodManual() {
+    var f = state.formFood || {};
+    document.getElementById('foodName').value = f.name || '';
+    document.getElementById('foodMenu').value = f.menu || '';
+    document.getElementById('foodAddr').value = f.addr || '';
+    document.getElementById('foodMemo').value = f.memo || '';
+    document.querySelectorAll('#foodStars button').forEach(function(b) {
+      b.classList.toggle('on', Number(b.getAttribute('data-star')) <= Number(f.rating || 0));
+    });
+    document.querySelectorAll('#foodTypeChips .chip').forEach(function(c) {
+      c.classList.toggle('active', c.getAttribute('data-ftype') === (f.type || ''));
+    });
+  }
+
+  function openFoodPanel() {
+    state.formFood = { name: '', type: '', menu: '', rating: 0, memo: '', addr: '', url: '', phone: '', lat: null, lng: null };
+    document.getElementById('foodPanel').style.display = 'block';
+    document.getElementById('foodManual').style.display = 'none';
+    document.getElementById('foodQuery').value = '';
+    document.getElementById('foodResults').innerHTML = '';
+    document.getElementById('foodOpenBtn').style.display = 'none';
+    renderOptionChips();
+    renderFoodManual();
+  }
+
+  var foodCandidates = [];
+
+  function lookupFoodPlace() {
+    var q = document.getElementById('foodQuery').value.trim();
+    if (!q) { showToast('가게 이름이나 지도 링크를 넣어 주세요'); return; }
+    var resBox = document.getElementById('foodResults');
+    if (window.__staticApp) {
+      var naverUrl = 'https://map.naver.com/p/search/' + encodeURIComponent(q);
+      resBox.innerHTML = '<a class="btn btn-soft btn-sm" href="' + naverUrl + '" target="_blank" rel="noopener">네이버지도에서 「' + esc(q) + '」 검색</a>';
+      document.getElementById('foodManual').style.display = 'block';
+      return;
+    }
+    resBox.innerHTML = '<div style="font-size:12.5px;color:var(--muted);padding:6px 2px;"><span class="spin"></span> 찾아보는 중…</div>';
+    var endpoint = 'api/place?q=' + encodeURIComponent(q);
+    if (/https?:\/\//i.test(q) || /(naver|kakao)/i.test(q)) {
+      endpoint += '&url=' + encodeURIComponent(q);
+    }
+    fetch(endpoint).then(function(r) { return r.json(); }).then(function(data) {
+      foodCandidates = (data && data.candidates) || [];
+      var parsed = (data && data.parsed) || null;
+      var html = foodCandidates.map(function(c, i) {
+        return '<button type="button" class="place-result" data-pick="' + i + '">' +
+          '<span class="pr-name">' + esc(c.name || '') + (c.rating ? ' <span class="stars" style="font-size:11px;">★ ' + Number(c.rating).toFixed(1) + '</span>' : '') + '</span>' +
+          '<span class="pr-meta">' + esc(c.address || '') + (c.phone ? ' · ' + esc(c.phone) : '') + (c.source ? ' · ' + esc(c.source) : '') + '</span>' +
+        '</button>';
+      }).join('');
+      if (!html) html = '<div style="font-size:12.5px;color:var(--muted);padding:6px 2px;">검색 결과가 없어요. 아래에 직접 적어 주세요.</div>';
+      resBox.innerHTML = html;
+      resBox.querySelectorAll('[data-pick]').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          var c = foodCandidates[Number(btn.getAttribute('data-pick'))];
+          if (!c) return;
+          state.formFood.name = c.name || '';
+          state.formFood.addr = c.address || '';
+          state.formFood.rating = c.rating || 0;
+          state.formFood.url = c.url || '';
+          state.formFood.phone = c.phone || '';
+          state.formFood.lat = c.lat;
+          state.formFood.lng = c.lng;
+          renderFoodManual();
+          showToast('가게 정보를 채웠어요. 확인해 주세요');
+        });
+      });
+      if (parsed && parsed.name && !state.formFood.name) {
+        state.formFood.name = parsed.name;
+        if (parsed.addr) state.formFood.addr = parsed.addr;
+        else if (parsed.desc && parsed.desc.indexOf('리뷰') < 0) state.formFood.addr = parsed.desc;
+        if (parsed.desc && parsed.desc.indexOf('리뷰') >= 0) state.formFood.memo = parsed.desc;
+      }
+      if (parsed && parsed.url && !state.formFood.url) state.formFood.url = parsed.url;
+      document.getElementById('foodManual').style.display = 'block';
+      renderFoodManual();
+    }).catch(function() {
+      resBox.innerHTML = '<div style="font-size:12.5px;color:var(--muted);padding:6px 2px;">불러오지 못했어요. 아래에 직접 적어 주세요.</div>';
+      document.getElementById('foodManual').style.display = 'block';
+    });
+  }
+
+  function allFoods() {
+    var arr = [];
+    state.hikes.forEach(function(h) {
+      (h.foods || []).forEach(function(f) {
+        if (f && f.name) arr.push({ food: f, hike: h });
+      });
+    });
+    arr.sort(function(a, b) { return (b.hike.date || '').localeCompare(a.hike.date || ''); });
+    return arr;
+  }
+
+  function renderFoodTab() {
+    var box = document.getElementById('foodListView');
+    if (!box) return;
+    var all = allFoods();
+    document.getElementById('foodCountBadge').textContent = all.length + '곳';
+    var q = (state.foodQuery || '').trim().toLowerCase();
+    var list = all.filter(function(x) {
+      if (!q) return true;
+      var hay = [x.food.name, x.food.menu, x.food.memo, x.food.addr, x.food.type, x.hike.mountain].join(' ').toLowerCase();
+      return hay.indexOf(q) >= 0;
+    });
+    if (!list.length) {
+      box.innerHTML = '<div class="empty-state">' + (all.length ? '찾는 맛집이 없어요.' : '아직 기록한 맛집이 없어요.<br>산행을 저장할 때 맛집을 함께 남겨보세요 🍜') + '</div>';
+      return;
+    }
+    box.innerHTML = list.map(function(x) {
+      return '<div class="food-group" data-food-hike="' + esc(x.hike.id) + '">' +
+        '<div class="food-meta" style="margin:0 0 6px;">⛰️ ' + esc(x.hike.mountain || '') + ' · <span class="mono">' + esc(x.hike.date || '') + '</span></div>' +
+        foodInnerHtml(x.food) +
+      '</div>';
+    }).join('');
+    box.querySelectorAll('.food-group[data-food-hike]').forEach(function(el) {
+      el.addEventListener('click', function(e) {
+        if (e.target && e.target.closest && e.target.closest('a')) return;
+        var h = state.hikes.find(function(x) { return x.id === el.getAttribute('data-food-hike'); });
+        if (h) openDetailModal(h);
+      });
+    });
+  }
+
+  function renderHeader() {
+    var total = state.hikes.length;
+    var dist = 0, elev = 0, mtnSet = {};
+    state.hikes.forEach(function(h) {
+      dist += Number(h.dist || 0);
+      elev += Number(h.elev || 0);
+      if (h.mountain) mtnSet[h.mountain.trim()] = true;
+    });
+    document.getElementById('statCount').textContent = total + '회';
+    document.getElementById('statDist').textContent = (Math.round(dist * 10) / 10) + 'km';
+    document.getElementById('statElev').textContent = elev.toLocaleString() + 'm';
+    document.getElementById('statPeaks').textContent = Object.keys(mtnSet).length + '산';
+  }
+
+  function renderCalendar() {
+    var y = state.calYear, m = state.calMonth;
+    document.getElementById('calTitle').textContent = y + '년 ' + (m + 1) + '월';
+    var grid = document.getElementById('calGrid');
+    var dows = ['일', '월', '화', '수', '목', '금', '토'];
+    var html = dows.map(function(d, idx) {
+      var cls = idx === 0 ? ' sun' : (idx === 6 ? ' sat' : '');
+      return '<div class="cal-dow' + cls + '">' + d + '</div>';
+    }).join('');
+
+    var byDate = {};
+    state.hikes.forEach(function(h) {
+      if (!h.date) return;
+      if (!byDate[h.date]) byDate[h.date] = [];
+      byDate[h.date].push(h);
+    });
+
+    var firstDay = new Date(y, m, 1).getDay();
+    var daysInMonth = new Date(y, m + 1, 0).getDate();
+    var prevDays = new Date(y, m, 0).getDate();
+
+    for (var i = 0; i < firstDay; i++) {
+      var num = prevDays - firstDay + 1 + i;
+      html += '<div class="cal-cell other"><div class="cal-num">' + num + '</div></div>';
+    }
+    for (var d = 1; d <= daysInMonth; d++) {
+      var ds = y + '-' + String(m + 1).padStart(2, '0') + '-' + String(d).padStart(2, '0');
+      var cls = 'cal-cell';
+      if (ds === todayStr) cls += ' today';
+      if (ds === state.selectedDate) cls += ' selected';
+      var list = byDate[ds] || [];
+      var badges = list.slice(0, 2).map(function() { return '<span class="cal-mtn-badge">⛰️</span>'; }).join('');
+      html += '<div class="' + cls + '" data-date="' + ds + '"><div class="cal-num">' + d + '</div><div class="cal-dots">' + badges + '</div></div>';
+    }
+    var rem = (firstDay + daysInMonth) % 7;
+    if (rem > 0) {
+      for (var k = 1; k <= 7 - rem; k++) {
+        html += '<div class="cal-cell other"><div class="cal-num">' + k + '</div></div>';
+      }
+    }
+    grid.innerHTML = html;
+
+    grid.querySelectorAll('.cal-cell[data-date]').forEach(function(cell) {
+      cell.addEventListener('click', function() {
+        state.selectedDate = cell.getAttribute('data-date');
+        renderCalendar();
+        renderDayList();
+      });
+    });
+  }
+
+  function hikeCardHtml(h) {
+    var thumb = (h.photos && h.photos.length)
+      ? '<img src="' + h.photos[0] + '" alt="산행 사진">'
+      : '🏔️';
+    var pills = '';
+    if (h.dist) pills += '<span class="pill green mono">' + h.dist + 'km</span>';
+    if (h.elev) pills += '<span class="pill mono">' + h.elev + 'm</span>';
+    if (h.duration) pills += '<span class="pill">' + esc(h.duration) + '</span>';
+    if (h.diff) pills += '<span class="pill coral">' + esc(h.diff) + '</span>';
+    if (h.temp) pills += '<span class="pill">🌡️ ' + esc(h.temp) + '℃</span>';
+    if (h.foods && h.foods.length) pills += '<span class="pill coral">🍜 ' + h.foods.length + '</span>';
+    if (h.companions && h.companions.length) {
+      pills += '<span class="pill">👥 ' + esc(h.companions.slice(0, 2).join('·')) + (h.companions.length > 2 ? ' 외' : '') + '</span>';
+    }
+    var cardAvg = scoreAverage(h.scores || {});
+    if (cardAvg) pills += '<span class="pill green">★ ' + cardAvg + '</span>';
+    return '<div class="hike-item" data-hike-id="' + esc(h.id) + '">' +
+      '<div class="hike-thumb">' + thumb + '</div>' +
+      '<div class="hike-body">' +
+        '<div class="hike-top"><span class="hike-name">' + esc(h.mountain || '이름 없는 산') + '</span><span class="hike-date mono">' + esc(h.date || '') + '</span></div>' +
+        '<div class="hike-course">' + esc(h.course || h.memo || '코스 기록 없음') + '</div>' +
+        '<div class="hike-pills">' + pills + '</div>' +
+      '</div></div>';
+  }
+
+  function renderDayList() {
+    var ds = state.selectedDate;
+    document.getElementById('dayListTitle').textContent = '🌿 ' + ds + ' 산행';
+    var items = state.hikes.filter(function(h) { return h.date === ds; });
+    var box = document.getElementById('dayHikeList');
+    if (!items.length) {
+      box.innerHTML = '<div class="empty-state">이날은 아직 산행 기록이 없어요.<br>위「＋ 이날 기록」을 눌러 남겨보세요!</div>';
+    } else {
+      box.innerHTML = items.map(hikeCardHtml).join('');
+      bindHikeClicks(box);
+    }
+  }
+
+  function renderRecentList() {
+    var box = document.getElementById('recentHikeList');
+    document.getElementById('totalLogBadge').textContent = state.hikes.length + '건';
+    if (!state.hikes.length) {
+      box.innerHTML = '<div class="empty-state">첫 산행 기록을 남기면<br>여기에 차곡차곡 쌓여요 🥾</div>';
+      return;
+    }
+    box.innerHTML = state.hikes.slice(0, 20).map(hikeCardHtml).join('');
+    bindHikeClicks(box);
+  }
+
+  function bindHikeClicks(container) {
+    container.querySelectorAll('.hike-item[data-hike-id]').forEach(function(el) {
+      el.addEventListener('click', function() {
+        var id = el.getAttribute('data-hike-id');
+        var h = state.hikes.find(function(x) { return x.id === id; });
+        if (h) openDetailModal(h);
+      });
+    });
+  }
+
+  function openDetailModal(h) {
+    document.getElementById('modalTitle').textContent = '🏔️ ' + (h.mountain || '산행 상세');
+    var photosHtml = '';
+    if (h.photos && h.photos.length) {
+      photosHtml = '<div class="photo-preview-row" style="margin-bottom:12px;">' +
+        h.photos.map(function(src) {
+          return '<div class="photo-box" style="width:100px;height:100px;"><img src="' + src + '" alt="사진"></div>';
+        }).join('') + '</div>';
+    }
+    var tagsHtml = (h.tags && h.tags.length)
+      ? '<div class="hike-pills" style="margin-bottom:10px;">' + h.tags.map(function(t) { return '<span class="pill green">' + esc(t) + '</span>'; }).join('') + '</div>'
+      : '';
+    var avgScore = scoreAverage(h.scores || {});
+    var scorePills = '';
+    if (avgScore) {
+      scorePills = '<div class="hike-pills" style="margin-bottom:10px;">' +
+        SCORE_KEYS.map(function(k) {
+          var v = Number((h.scores || {})[k] || 0);
+          return v ? '<span class="pill">' + SCORE_LABELS[k] + ' ' + v + '</span>' : '';
+        }).join('') +
+      '</div>';
+    }
+    var foodsHtml = (h.foods && h.foods.length)
+      ? '<div style="font-size:12.5px;font-weight:700;color:var(--muted);margin:2px 0 6px;">🍜 다녀온 맛집</div>' +
+        h.foods.map(function(f) { return '<div class="food-card">' + foodInnerHtml(f) + '</div>'; }).join('')
+      : '';
+    var body = photosHtml +
+      '<div style="background:var(--card-soft);border-radius:14px;padding:12px;margin-bottom:12px;font-size:13.5px;">' +
+        '<div><b>날짜</b> · <span class="mono">' + esc(h.date || '-') + '</span></div>' +
+        '<div><b>코스</b> · ' + esc(h.course || '-') + '</div>' +
+        '<div><b>거리 / 고도</b> · <span class="mono">' + (h.dist ? h.dist + 'km' : '-') + ' / ' + (h.elev ? h.elev + 'm' : '-') + '</span></div>' +
+        '<div><b>소요 시간</b> · ' + esc(h.duration || '-') + '</div>' +
+        '<div><b>난이도 / 날씨</b> · ' + esc(h.diff || '-') + ' · ' + esc(h.weather || '-') + (h.temp ? ' · ' + esc(h.temp) + '℃' : '') + '</div>' +
+        '<div><b>동행</b> · ' + esc((h.companions && h.companions.length) ? h.companions.join(', ') : '-') + '</div>' +
+        '<div><b>코스 평가</b> · ' + (avgScore ? avgScore + ' / 5' : '-') + '</div>' +
+      '</div>' +
+      tagsHtml +
+      scorePills +
+      foodsHtml +
+      (h.memo ? '<div style="white-space:pre-wrap;font-size:13.5px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;margin-bottom:14px;">' + esc(h.memo) + '</div>' : '') +
+      '<div class="row-2" id="modalActions">' +
+        '<button class="btn btn-soft" id="editHikeBtn" type="button">✏️ 수정하기</button>' +
+        '<button class="btn btn-danger" id="askDelHikeBtn" type="button">🗑️ 삭제</button>' +
+      '</div>';
+
+    document.getElementById('modalBody').innerHTML = body;
+    document.getElementById('detailModal').classList.add('open');
+
+    document.getElementById('editHikeBtn').addEventListener('click', function() {
+      closeModal();
+      loadHikeIntoForm(h);
+      switchTab('add');
+    });
+
+    document.getElementById('askDelHikeBtn').addEventListener('click', function() {
+      var act = document.getElementById('modalActions');
+      act.innerHTML = '<button class="btn btn-soft" id="cancelDelBtn" type="button">취소</button>' +
+        '<button class="btn btn-danger" id="confirmDelBtn" type="button">정말 삭제할까요?</button>';
+      document.getElementById('cancelDelBtn').addEventListener('click', closeModal);
+      document.getElementById('confirmDelBtn').addEventListener('click', function() {
+        LS.removeItem('hike_' + h.id);
+        closeModal();
+        refreshAll();
+        showToast('산행 기록을 삭제했어요');
+      });
+    });
+  }
+
+  function closeModal() {
+    document.getElementById('detailModal').classList.remove('open');
+  }
+
+  function loadHikeIntoForm(h) {
+    document.getElementById('formTitle').textContent = '✏️ 산행 기록 수정';
+    document.getElementById('fId').value = h.id || '';
+    document.getElementById('fMountain').value = h.mountain || '';
+    document.getElementById('fCourse').value = h.course || '';
+    document.getElementById('fDate').value = h.date || todayStr;
+    document.getElementById('fDuration').value = h.duration || '';
+    document.getElementById('fDist').value = h.dist || '';
+    document.getElementById('fElev').value = h.elev || '';
+    document.getElementById('fMemo').value = h.memo || '';
+    document.getElementById('fTemp').value = h.temp || '';
+    state.formDiff = h.diff || '🥾 보통';
+    state.formWeather = h.weather || '☀️ 맑음';
+    state.formTags = Array.isArray(h.tags) ? h.tags.slice() : [];
+    state.formPhotos = Array.isArray(h.photos) ? h.photos.slice() : [];
+    state.formFoods = Array.isArray(h.foods) ? JSON.parse(JSON.stringify(h.foods)) : [];
+    state.formFood = {};
+    state.formCompanions = Array.isArray(h.companions) ? h.companions.slice() : [];
+    state.formScores = (h.scores && typeof h.scores === 'object') ? JSON.parse(JSON.stringify(h.scores)) : {};
+    var foodPanel = document.getElementById('foodPanel');
+    if (foodPanel) foodPanel.style.display = 'none';
+    var foodOpen = document.getElementById('foodOpenBtn');
+    if (foodOpen) foodOpen.style.display = '';
+    renderFoodFormList();
+    renderCompanionChips();
+    syncScoreRows();
+    syncFormChips();
+    renderPhotoPreviews();
+  }
+
+  function resetForm(dateOverride) {
+    document.getElementById('formTitle').textContent = '✏️ 새 산행 기록하기';
+    document.getElementById('fId').value = '';
+    document.getElementById('fMountain').value = '';
+    document.getElementById('fCourse').value = '';
+    document.getElementById('fDate').value = dateOverride || state.selectedDate || todayStr;
+    document.getElementById('fDuration').value = '';
+    document.getElementById('fDist').value = '';
+    document.getElementById('fElev').value = '';
+    document.getElementById('fMemo').value = '';
+    document.getElementById('fTemp').value = '';
+    document.getElementById('fPhotos').value = '';
+    state.formDiff = '🥾 보통';
+    state.formWeather = '☀️ 맑음';
+    state.formTags = [];
+    state.formPhotos = [];
+    state.formFoods = [];
+    state.formFood = {};
+    state.formCompanions = [];
+    state.formScores = {};
+    var foodPanel = document.getElementById('foodPanel');
+    if (foodPanel) foodPanel.style.display = 'none';
+    var foodOpen = document.getElementById('foodOpenBtn');
+    if (foodOpen) foodOpen.style.display = '';
+    renderFoodFormList();
+    renderCompanionChips();
+    syncScoreRows();
+    syncFormChips();
+    renderPhotoPreviews();
+  }
+
+  function syncFormChips() {
+    if (state.opts.diff && state.opts.diff.length && state.opts.diff.indexOf(state.formDiff) < 0) {
+      state.formDiff = state.opts.diff[0];
+    }
+    if (state.opts.weather && state.opts.weather.length && state.opts.weather.indexOf(state.formWeather) < 0) {
+      state.formWeather = state.opts.weather[0];
+    }
+    document.querySelectorAll('#diffChips .chip').forEach(function(c) {
+      c.classList.toggle('active', c.getAttribute('data-diff') === state.formDiff);
+    });
+    document.querySelectorAll('#weatherChips .chip').forEach(function(c) {
+      c.classList.toggle('active', c.getAttribute('data-weather') === state.formWeather);
+    });
+    document.querySelectorAll('#tagChips .chip').forEach(function(c) {
+      c.classList.toggle('active', state.formTags.indexOf(c.getAttribute('data-tag')) >= 0);
+    });
+  }
+
+  function renderPhotoPreviews() {
+    var lbl = document.getElementById('photoPickLabel');
+    if (lbl) lbl.textContent = '📷 사진 고르기 (' + state.formPhotos.length + '/3)';
+    var row = document.getElementById('photoPreviewRow');
+    row.innerHTML = state.formPhotos.map(function(src, idx) {
+      return '<div class="photo-box"><img src="' + src + '" alt="미리보기"><button type="button" class="photo-del" data-idx="' + idx + '">✕</button></div>';
+    }).join('');
+    row.querySelectorAll('.photo-del').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        var idx = Number(btn.getAttribute('data-idx'));
+        state.formPhotos.splice(idx, 1);
+        document.getElementById('fPhotos').value = '';
+        renderPhotoPreviews();
+      });
+    });
+  }
+
+  function compressImage(file, cb) {
+    var reader = new FileReader();
+    reader.onload = function(e) {
+      var img = new Image();
+      img.onload = function() {
+        var maxW = 720;
+        var scale = img.width > maxW ? (maxW / img.width) : 1;
+        var w = Math.round(img.width * scale);
+        var h = Math.round(img.height * scale);
+        var canvas = document.createElement('canvas');
+        canvas.width = w; canvas.height = h;
+        var ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, w, h);
+        cb(canvas.toDataURL('image/jpeg', 0.72));
+      };
+      img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function isMountainDone(m) {
+    if (state.stamps[m.slug]) return true;
+    return state.hikes.some(function(h) {
+      return h.mountain && h.mountain.indexOf(m.name) >= 0;
+    });
+  }
+
+  function renderPeaks() {
+    var doneCount = MOUNTAINS.filter(isMountainDone).length;
+    document.getElementById('peakProgressText').textContent = doneCount + ' / ' + MOUNTAINS.length;
+    document.getElementById('peakProgressBar').style.width = Math.round((doneCount / MOUNTAINS.length) * 100) + '%';
+
+    var q = state.peakQuery.trim().toLowerCase();
+    var filtered = MOUNTAINS.filter(function(m) {
+      var done = isMountainDone(m);
+      if (state.region === '완등만' && !done) return false;
+      if (state.region !== '전체' && state.region !== '완등만' && m.region !== state.region) return false;
+      if (q && m.name.toLowerCase().indexOf(q) < 0 && m.region.toLowerCase().indexOf(q) < 0 && m.tag.toLowerCase().indexOf(q) < 0) return false;
+      return true;
+    });
+
+    var grid = document.getElementById('mtnGrid');
+    if (!filtered.length) {
+      grid.innerHTML = '<div class="empty-state" style="grid-column:1/-1;">조건에 맞는 산이 없어요.</div>';
+    } else {
+      grid.innerHTML = filtered.map(function(m) {
+        var done = isMountainDone(m);
+        return '<div class="mtn-card' + (done ? ' done' : '') + '" data-slug="' + m.slug + '">' +
+          (done ? '<span class="mtn-stamp">완등!</span>' : '') +
+          '<div class="mtn-title">' + esc(m.name) + '</div>' +
+          '<div class="mtn-meta mono">' + m.elev + 'm · ' + esc(m.region) + '</div>' +
+          '<div class="mtn-meta" style="margin-top:4px;">' + esc(m.tag) + '</div>' +
+        '</div>';
+      }).join('');
+      grid.querySelectorAll('.mtn-card').forEach(function(card) {
+        card.addEventListener('click', function() {
+          var slug = card.getAttribute('data-slug');
+          var m = MOUNTAINS.find(function(x) { return x.slug === slug; });
+          if (!m) return;
+          if (state.stamps[slug]) {
+            LS.removeItem('stamp_' + slug);
+            showToast(m.name + ' 수동 도장을 지웠어요');
+          } else {
+            LS.setItem('stamp_' + slug, JSON.stringify({ done: true, at: todayStr }));
+            showToast('🏔️ ' + m.name + ' 완등 도장을 찍었어요!');
+          }
+          refreshAll();
+        });
+      });
+    }
+
+    // Wishlist
+    var wishBox = document.getElementById('wishList');
+    if (!state.wishes.length) {
+      wishBox.innerHTML = '<div class="empty-state" style="padding:14px;">다음에 가고 싶은 산을 적어 두세요!</div>';
+    } else {
+      wishBox.innerHTML = state.wishes.map(function(w) {
+        return '<div class="gear-row">' +
+          '<span style="font-size:16px;">📍</span>' +
+          '<span class="gear-text">' + esc(w.name) + '</span>' +
+          '<button type="button" class="btn btn-soft btn-sm" data-log-wish="' + esc(w.name) + '">기록하기</button>' +
+          '<button type="button" class="gear-del" data-del-wish="' + esc(w.id) + '">✕</button>' +
+        '</div>';
+      }).join('');
+      wishBox.querySelectorAll('[data-log-wish]').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          resetForm(todayStr);
+          document.getElementById('fMountain').value = btn.getAttribute('data-log-wish');
+          switchTab('add');
+        });
+      });
+      wishBox.querySelectorAll('[data-del-wish]').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          LS.removeItem('wish_' + btn.getAttribute('data-del-wish'));
+          refreshAll();
+        });
+      });
+    }
+  }
+
+  function renderStatsAndGear() {
+    var byMonth = {};
+    var bestE = null, bestD = null;
+    state.hikes.forEach(function(h) {
+      var ym = (h.date || '').slice(0, 7);
+      if (ym) byMonth[ym] = (byMonth[ym] || 0) + 1;
+      if (!bestE || Number(h.elev || 0) > Number(bestE.elev || 0)) bestE = h;
+      if (!bestD || Number(h.dist || 0) > Number(bestD.dist || 0)) bestD = h;
+    });
+
+    var months = [];
+    var now = new Date();
+    for (var i = 5; i >= 0; i--) {
+      var d = new Date(now.getFullYear(), now.getMonth() - i, 1);
+      var ym = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
+      months.push({ ym: ym, label: (d.getMonth() + 1) + '월', count: byMonth[ym] || 0 });
+    }
+    var maxC = Math.max(1, Math.max.apply(null, months.map(function(x) { return x.count; })));
+    document.getElementById('monthlyChart').innerHTML = months.map(function(m) {
+      var hPx = Math.round((m.count / maxC) * 76) + 4;
+      return '<div class="bar-col">' +
+        '<div class="bar-val mono">' + m.count + '회</div>' +
+        '<div class="bar-fill" style="height:' + hPx + 'px"></div>' +
+        '<div class="bar-lbl">' + m.label + '</div>' +
+      '</div>';
+    }).join('');
+
+    document.getElementById('bestElev').textContent = (bestE && bestE.elev) ? (bestE.mountain + ' · ' + bestE.elev + 'm') : '-';
+    document.getElementById('bestDist').textContent = (bestD && bestD.dist) ? (bestD.mountain + ' · ' + bestD.dist + 'km') : '-';
+
+    // Gear list
+    var gearBox = document.getElementById('gearList');
+    if (!state.gears.length) {
+      gearBox.innerHTML = '<div class="empty-state" style="padding:14px;">위 계절 버튼을 누르면 기본 준비물이 채워져요!</div>';
+    } else {
+      gearBox.innerHTML = state.gears.map(function(g) {
+        return '<div class="gear-row' + (g.done ? ' checked' : '') + '" data-gear-id="' + esc(g.id) + '">' +
+          '<div class="gear-box">' + (g.done ? '✓' : '') + '</div>' +
+          '<span class="gear-text">' + esc(g.name) + '</span>' +
+          '<button type="button" class="gear-del" data-del-gear="' + esc(g.id) + '">✕</button>' +
+        '</div>';
+      }).join('');
+      gearBox.querySelectorAll('.gear-row').forEach(function(row) {
+        row.addEventListener('click', function(e) {
+          if (e.target.hasAttribute('data-del-gear')) return;
+          var id = row.getAttribute('data-gear-id');
+          var g = state.gears.find(function(x) { return x.id === id; });
+          if (!g) return;
+          g.done = !g.done;
+          LS.setItem('gear_' + id, JSON.stringify(g));
+          refreshAll();
+        });
+      });
+      gearBox.querySelectorAll('[data-del-gear]').forEach(function(btn) {
+        btn.addEventListener('click', function(e) {
+          e.stopPropagation();
+          LS.removeItem('gear_' + btn.getAttribute('data-del-gear'));
+          refreshAll();
+        });
+      });
+    }
+  }
+
+  function refreshAll() {
+    loadAll();
+    renderHeader();
+    renderCalendar();
+    renderDayList();
+    renderRecentList();
+    renderPeaks();
+    renderStatsAndGear();
+    renderFoodTab();
+  }
+
+  function switchTab(tab) {
+    state.tab = tab;
+    document.querySelectorAll('.view').forEach(function(v) { v.classList.remove('active'); });
+    document.getElementById('view-' + tab).classList.add('active');
+    document.querySelectorAll('.nav-btn').forEach(function(b) {
+      b.classList.toggle('active', b.getAttribute('data-tab') === tab);
+    });
+    document.getElementById('fabAdd').style.display = (tab === 'add') ? 'none' : 'flex';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  // Options (chips) rendered from localStorage, editable in-app
+  loadOpts();
+  renderOptionChips();
+  renderScoreRows();
+  document.getElementById('quickMtnChips').addEventListener('click', function(e) {
+    var m = e.target.getAttribute('data-qmtn');
+    if (!m) return;
+    document.getElementById('fMountain').value = m;
+    var found = MOUNTAINS.find(function(x) { return x.name === m; });
+    if (found && !document.getElementById('fElev').value) {
+      document.getElementById('fElev').value = found.elev;
+    }
+  });
+
+  // Nav & FAB
+  document.querySelectorAll('.nav-btn').forEach(function(b) {
+    b.addEventListener('click', function() { switchTab(b.getAttribute('data-tab')); });
+  });
+  document.getElementById('fabAdd').addEventListener('click', function() {
+    resetForm(state.selectedDate || todayStr);
+    switchTab('add');
+  });
+  document.getElementById('addSelectedDayBtn').addEventListener('click', function() {
+    resetForm(state.selectedDate || todayStr);
+    switchTab('add');
+  });
+
+  // Calendar controls + swipe
+  document.getElementById('calPrev').addEventListener('click', function() {
+    state.calMonth--;
+    if (state.calMonth < 0) { state.calMonth = 11; state.calYear--; }
+    renderCalendar();
+  });
+  document.getElementById('calNext').addEventListener('click', function() {
+    state.calMonth++;
+    if (state.calMonth > 11) { state.calMonth = 0; state.calYear++; }
+    renderCalendar();
+  });
+  document.getElementById('calToday').addEventListener('click', function() {
+    var d = new Date();
+    state.calYear = d.getFullYear();
+    state.calMonth = d.getMonth();
+    state.selectedDate = todayStr;
+    renderCalendar();
+    renderDayList();
+  });
+
+  var calTouchX = 0;
+  var calCard = document.getElementById('calCard');
+  calCard.addEventListener('touchstart', function(e) {
+    calTouchX = e.touches[0].clientX;
+  }, { passive: true });
+  calCard.addEventListener('touchend', function(e) {
+    var dx = e.changedTouches[0].clientX - calTouchX;
+    if (Math.abs(dx) > 48) {
+      if (dx < 0) {
+        state.calMonth++;
+        if (state.calMonth > 11) { state.calMonth = 0; state.calYear++; }
+      } else {
+        state.calMonth--;
+        if (state.calMonth < 0) { state.calMonth = 11; state.calYear--; }
+      }
+      renderCalendar();
+    }
+  }, { passive: true });
+
+  // Form chips & photo
+  document.getElementById('diffChips').addEventListener('click', function(e) {
+    var v = e.target.getAttribute('data-diff');
+    if (v) { state.formDiff = v; syncFormChips(); }
+  });
+  document.getElementById('weatherChips').addEventListener('click', function(e) {
+    var v = e.target.getAttribute('data-weather');
+    if (v) { state.formWeather = v; syncFormChips(); }
+  });
+  document.getElementById('tagChips').addEventListener('click', function(e) {
+    var v = e.target.getAttribute('data-tag');
+    if (!v) return;
+    var i = state.formTags.indexOf(v);
+    if (i >= 0) state.formTags.splice(i, 1); else state.formTags.push(v);
+    syncFormChips();
+  });
+  document.getElementById('fPhotos').addEventListener('change', function(e) {
+    var files = Array.prototype.slice.call(e.target.files || []);
+    e.target.value = '';
+    files.slice(0, 3 - state.formPhotos.length).forEach(function(file) {
+      compressImage(file, function(dataUrl) {
+        if (state.formPhotos.length < 3) {
+          state.formPhotos.push(dataUrl);
+          renderPhotoPreviews();
+        }
+      });
+    });
+  });
+
+  document.getElementById('resetFormBtn').addEventListener('click', function() { resetForm(todayStr); });
+
+  document.getElementById('saveHikeBtn').addEventListener('click', function() {
+    var mtn = document.getElementById('fMountain').value.trim();
+    if (!mtn) { showToast('산 이름을 입력해 주세요!'); return; }
+    var id = document.getElementById('fId').value || ('h' + Date.now() + '_' + Math.random().toString(36).slice(2, 6));
+    var date = document.getElementById('fDate').value || todayStr;
+    var rec = {
+      id: id,
+      mountain: mtn,
+      course: document.getElementById('fCourse').value.trim(),
+      date: date,
+      duration: document.getElementById('fDuration').value.trim(),
+      dist: document.getElementById('fDist').value.trim(),
+      elev: document.getElementById('fElev').value.trim(),
+      diff: state.formDiff,
+      weather: state.formWeather,
+      temp: document.getElementById('fTemp').value.trim(),
+      tags: state.formTags.slice(),
+      photos: state.formPhotos.slice(),
+      foods: JSON.parse(JSON.stringify(state.formFoods)),
+      companions: state.formCompanions.slice(),
+      scores: JSON.parse(JSON.stringify(state.formScores)),
+      memo: document.getElementById('fMemo').value.trim()
+    };
+    LS.setItem('hike_' + id, JSON.stringify(rec));
+    state.selectedDate = date;
+    var parts = date.split('-');
+    if (parts.length === 3) {
+      state.calYear = Number(parts[0]);
+      state.calMonth = Number(parts[1]) - 1;
+    }
+    resetForm(date);
+    refreshAll();
+    switchTab('log');
+    showToast('🏔️ ' + mtn + ' 산행이 저장되었어요!');
+  });
+
+  // Peaks search & region
+  document.getElementById('peakSearch').addEventListener('input', function(e) {
+    state.peakQuery = e.target.value;
+    renderPeaks();
+  });
+  document.getElementById('peakRegionChips').addEventListener('click', function(e) {
+    var r = e.target.getAttribute('data-region');
+    if (!r) return;
+    state.region = r;
+    document.querySelectorAll('#peakRegionChips .chip').forEach(function(c) {
+      c.classList.toggle('active', c.getAttribute('data-region') === r);
+    });
+    renderPeaks();
+  });
+
+  // Wishlist
+  document.getElementById('addWishBtn').addEventListener('click', function() {
+    var v = document.getElementById('wishInput').value.trim();
+    if (!v) return;
+    var id = 'w' + Date.now();
+    LS.setItem('wish_' + id, JSON.stringify({ id: id, name: v, createdAt: Date.now() }));
+    document.getElementById('wishInput').value = '';
+    refreshAll();
+    showToast('위시리스트에 추가했어요!');
+  });
+
+  // Gear presets & add
+  document.getElementById('seasonPresetChips').addEventListener('click', function(e) {
+    var p = e.target.getAttribute('data-preset');
+    var presetList = p ? state.opts['gear_' + p] : null;
+    if (!p || !presetList) return;
+    var existing = {};
+    state.gears.forEach(function(g) { existing[g.name] = true; });
+    var added = 0;
+    presetList.forEach(function(name, idx) {
+      if (!existing[name]) {
+        var id = 'g' + Date.now() + '_' + idx;
+        LS.setItem('gear_' + id, JSON.stringify({ id: id, name: name, done: false, createdAt: Date.now() + idx }));
+        added++;
+      }
+    });
+    refreshAll();
+    showToast(added ? (added + '개 준비물을 담았어요 🎒') : '이미 다 들어있어요!');
+  });
+
+  document.getElementById('addGearBtn').addEventListener('click', function() {
+    var v = document.getElementById('gearInput').value.trim();
+    if (!v) return;
+    var id = 'g' + Date.now();
+    LS.setItem('gear_' + id, JSON.stringify({ id: id, name: v, done: false, createdAt: Date.now() }));
+    document.getElementById('gearInput').value = '';
+    refreshAll();
+  });
+
+  document.getElementById('resetGearChecksBtn').addEventListener('click', function() {
+    state.gears.forEach(function(g) {
+      if (g.done) {
+        g.done = false;
+        LS.setItem('gear_' + g.id, JSON.stringify(g));
+      }
+    });
+    refreshAll();
+    showToast('체크를 모두 풀었어요');
+  });
+
+  // Backup export/import
+  document.getElementById('exportJsonBtn').addEventListener('click', function() {
+    var payload = { hikes: state.hikes, stamps: state.stamps, wishes: state.wishes, gears: state.gears, exportedAt: new Date().toISOString() };
+    var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'mongle-hiking-backup-' + todayStr + '.json';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  });
+
+  document.getElementById('importJsonInput').addEventListener('change', function(e) {
+    var file = e.target.files && e.target.files[0];
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function(ev) {
+      try {
+        var data = JSON.parse(ev.target.result);
+        (data.hikes || []).forEach(function(h) { if (h.id) LS.setItem('hike_' + h.id, JSON.stringify(h)); });
+        Object.keys(data.stamps || {}).forEach(function(k) { LS.setItem('stamp_' + k, JSON.stringify(data.stamps[k])); });
+        (data.wishes || []).forEach(function(w) { if (w.id) LS.setItem('wish_' + w.id, JSON.stringify(w)); });
+        (data.gears || []).forEach(function(g) { if (g.id) LS.setItem('gear_' + g.id, JSON.stringify(g)); });
+        refreshAll();
+        showToast('백업을 불러왔어요!');
+      } catch (err) {
+        showToast('올바른 백업 파일이 아니에요');
+      }
+    };
+    reader.readAsText(file);
+  });
+
+  // Option editors (난이도·날씨·태그·자주 가는 산·맛집 종류·준비물 프리셋)
+  document.querySelectorAll('.opt-edit[data-opt]').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      openOptionEditor(btn.getAttribute('data-opt'));
+    });
+  });
+
+  // Restaurant note editor
+  document.getElementById('foodOpenBtn').addEventListener('click', openFoodPanel);
+  document.getElementById('foodSearchBtn').addEventListener('click', lookupFoodPlace);
+  document.getElementById('foodQuery').addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') { e.preventDefault(); lookupFoodPlace(); }
+  });
+  document.getElementById('foodStars').addEventListener('click', function(e) {
+    var v = e.target.getAttribute('data-star');
+    if (!v) return;
+    state.formFood.rating = Number(v);
+    renderFoodManual();
+  });
+  document.getElementById('foodTypeChips').addEventListener('click', function(e) {
+    var v = e.target.getAttribute('data-ftype');
+    if (!v) return;
+    state.formFood.type = (state.formFood.type === v) ? '' : v;
+    renderFoodManual();
+  });
+  document.getElementById('foodSaveBtn').addEventListener('click', function() {
+    var name = document.getElementById('foodName').value.trim();
+    if (!name) { showToast('가게 이름을 적어 주세요'); return; }
+    state.formFood.name = name;
+    state.formFood.menu = document.getElementById('foodMenu').value.trim();
+    state.formFood.addr = document.getElementById('foodAddr').value.trim();
+    state.formFood.memo = document.getElementById('foodMemo').value.trim();
+    state.formFood.id = 'f' + Date.now() + '_' + Math.random().toString(36).slice(2, 5);
+    state.formFoods.push(JSON.parse(JSON.stringify(state.formFood)));
+    document.getElementById('foodPanel').style.display = 'none';
+    document.getElementById('foodOpenBtn').style.display = '';
+    renderFoodFormList();
+    state.formFood = {};
+    showToast('맛집을 담았어요 🍜');
+  });
+  document.getElementById('foodCancelBtn').addEventListener('click', function() {
+    document.getElementById('foodPanel').style.display = 'none';
+    document.getElementById('foodOpenBtn').style.display = '';
+  });
+
+  document.getElementById('foodSearch').addEventListener('input', function(e) {
+    state.foodQuery = e.target.value;
+    renderFoodTab();
+  });
+
+  // Companions
+  document.getElementById('companionChips').addEventListener('click', function(e) {
+    var v = e.target.getAttribute('data-comp');
+    if (!v) return;
+    var i = state.formCompanions.indexOf(v);
+    if (i >= 0) state.formCompanions.splice(i, 1); else state.formCompanions.push(v);
+    renderCompanionChips();
+  });
+  document.getElementById('companionAddBtn').addEventListener('click', function() {
+    var input = document.getElementById('companionInput');
+    var v = input.value.trim();
+    if (!v) return;
+    if (state.formCompanions.indexOf(v) < 0) state.formCompanions.push(v);
+    input.value = '';
+    renderCompanionChips();
+  });
+  document.getElementById('companionInput').addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') { e.preventDefault(); document.getElementById('companionAddBtn').click(); }
+  });
+
+  // Course evaluation (1~5)
+  document.getElementById('scoreRows').addEventListener('click', function(e) {
+    var btn = e.target.closest ? e.target.closest('[data-score-key]') : null;
+    if (!btn) return;
+    var key = btn.getAttribute('data-score-key');
+    var v = Number(btn.getAttribute('data-score-v'));
+    state.formScores = state.formScores || {};
+    state.formScores[key] = (Number(state.formScores[key] || 0) === v) ? 0 : v;
+    syncScoreRows();
+  });
+
+  // Modal close
+  document.getElementById('modalCloseBtn').addEventListener('click', closeModal);
+  document.getElementById('detailModal').addEventListener('click', function(e) {
+    if (e.target === this) closeModal();
+  });
+
+  // Seed basic gear checklist only on very first open if empty
+  if (!LS.getItem('hiking_init_v1')) {
+    LS.setItem('hiking_init_v1', '1');
+    GEAR_PRESETS_SEED();
+  }
+
+  function GEAR_PRESETS_SEED() {
+    (state.opts.gear_basic || []).forEach(function(name, idx) {
+      var id = 'ginit_' + idx;
+      LS.setItem('gear_' + id, JSON.stringify({ id: id, name: name, done: false, createdAt: idx }));
+    });
+  }
+
+  window.__mongleBoot = function() {
+    loadOpts();
+    renderOptionChips();
+    renderScoreRows();
+    resetForm(todayStr);
+    refreshAll();
+  };
+})();
+
+/* ════════════════ 암호화 저장소 ════════════════ */
+function b64(buf){
+  var b = new Uint8Array(buf), s = "";
+  for(var i=0;i<b.length;i++) s += String.fromCharCode(b[i]);
+  return btoa(s);
+}
+function ub64(str){
+  var bin = atob(str), u = new Uint8Array(bin.length);
+  for(var i=0;i<bin.length;i++) u[i] = bin.charCodeAt(i);
+  return u;
+}
+function deriveKey(pw, salt, iter){
+  return crypto.subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveKey"])
+    .then(function(kb){
+      return crypto.subtle.deriveKey(
+        {name:"PBKDF2", salt: salt, iterations: iter, hash:"SHA-256"},
+        kb, {name:"AES-GCM", length:256}, false, ["encrypt","decrypt"]);
+    });
+}
+function encJSON(key, obj){
+  var iv = crypto.getRandomValues(new Uint8Array(12));
+  return crypto.subtle.encrypt({name:"AES-GCM", iv:iv}, key, new TextEncoder().encode(JSON.stringify(obj)))
+    .then(function(ct){ return {iv: b64(iv), ct: b64(ct)}; });
+}
+function decJSON(key, o){
+  return crypto.subtle.decrypt({name:"AES-GCM", iv: ub64(o.iv)}, key, ub64(o.ct))
+    .then(function(pt){ return JSON.parse(new TextDecoder().decode(pt)); });
+}
+function scheduleSave(){
+  if(!vkey) return;
+  if(saveTimer) clearTimeout(saveTimer);
+  saveTimer = setTimeout(function(){ saveTimer = null; persistNow(); }, 400);
+}
+function persistNow(){
+  if(!vkey) return Promise.resolve();
+  var snapshot = JSON.parse(JSON.stringify(mem));
+  return encJSON(vkey, snapshot).then(function(pack){
+    REAL.setItem("mg_hiking_data", JSON.stringify(pack));
+  }).catch(function(){});
+}
+function lockNow(){
+  if(saveTimer){ clearTimeout(saveTimer); saveTimer = null; }
+  persistNow().then(function(){ location.reload(); });
+}
+function todayKey(){
+  var d = new Date();
+  return d.getFullYear() + String(d.getMonth()+1).padStart(2,"0") + String(d.getDate()).padStart(2,"0");
+}
+function vaultToast(msg){
+  var t = document.getElementById("toast");
+  if(!t) return;
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(t._t);
+  t._t = setTimeout(function(){ t.classList.remove("show"); }, 2200);
+}
+function exportVault(){
+  try{
+    var meta = JSON.parse(REAL.getItem("mg_hiking_meta") || "null");
+    var data = JSON.parse(REAL.getItem("mg_hiking_data") || "null");
+    if(!meta || !data){ vaultToast("백업할 기록이 없어요"); return; }
+    var blob = new Blob([JSON.stringify({v:1, meta:meta, data:data})], {type:"application/json"});
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = "몽글산행수첩_백업_" + todayKey() + ".json";
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function(){
+      try{ document.body.removeChild(a); }catch(e){}
+      try{ URL.revokeObjectURL(url); }catch(e){}
+    }, 3000);
+    vaultToast("암호화 백업 파일을 만들었어요 🔐");
+  }catch(e){
+    vaultToast("백업을 만들지 못했어요");
+  }
+}
+function enterApp(){
+  document.body.classList.remove("locked");
+  var lw = el("lockWrap");
+  if(lw) lw.style.display = "none";
+  if(window.__mongleBoot) window.__mongleBoot();
+}
+function startLock(){
+  document.body.classList.add("locked");
+  if(!window.crypto || !window.crypto.subtle){
+    el("lockMsg").textContent = "이 브라우저에서는 암호화를 쓸 수 없어요. https 주소로 열어 주세요.";
+    el("unlockBtn").disabled = true;
+    return;
+  }
+  var meta = null;
+  try{ meta = JSON.parse(REAL.getItem("mg_hiking_meta") || "null"); }catch(e){}
+  if(!meta){
+    el("lockLogin").hidden = true;
+    el("lockSetup").hidden = false;
+    el("lockMsg").textContent = "처음이네요. 기록을 잠글 암호를 정해 주세요.";
+  }
+  el("restoreBtn").addEventListener("click", function(){ el("restoreFile").click(); });
+  el("restoreFile").addEventListener("change", function(){
+    var f = this.files && this.files[0];
+    if(!f) return;
+    f.text().then(function(txt){
+      try{
+        var pack = JSON.parse(txt);
+        if(!pack || !pack.meta || !pack.data) throw new Error("bad");
+        restorePack = pack;
+        el("lockMsg").textContent = "백업 파일의 암호를 입력해 주세요.";
+        el("lockErr").textContent = "";
+      }catch(e){
+        el("lockErr").textContent = "백업 파일을 읽을 수 없어요.";
+      }
+    });
+    this.value = "";
+  });
+  el("unlockBtn").addEventListener("click", function(){
+    el("lockErr").textContent = "";
+    var btn = el("unlockBtn");
+    btn.disabled = true;
+    btn.textContent = "여는 중…";
+    var finish = function(){ btn.disabled = false; btn.textContent = "열기"; };
+    if(restorePack){
+      var rmeta = restorePack.meta;
+      deriveKey(el("pw").value, ub64(rmeta.salt), rmeta.iter).then(function(rk){
+        return decJSON(rk, rmeta.check).then(function(){
+          return decJSON(rk, restorePack.data).then(function(rmem){
+            REAL.setItem("mg_hiking_meta", JSON.stringify(rmeta));
+            REAL.setItem("mg_hiking_data", JSON.stringify(restorePack.data));
+            mem = rmem || {};
+            vkey = rk;
+            restorePack = null;
+            enterApp();
+            finish();
+          });
+        });
+      }).catch(function(){ el("lockErr").textContent = "암호가 맞지 않아요."; finish(); });
+      return;
+    }
+    if(!meta){
+      var p1 = el("pw1").value, p2 = el("pw2").value;
+      if(p1.length < 6){ el("lockErr").textContent = "암호는 6자 이상으로 정해 주세요."; finish(); return; }
+      if(p1 !== p2){ el("lockErr").textContent = "두 암호가 달라요."; finish(); return; }
+      var salt = crypto.getRandomValues(new Uint8Array(16));
+      var iter = 250000;
+      deriveKey(p1, salt, iter).then(function(key){
+        return encJSON(key, {ok:1}).then(function(check){
+          return encJSON(key, {}).then(function(empty){
+            REAL.setItem("mg_hiking_meta", JSON.stringify({v:1, salt:b64(salt), iter:iter, check:check}));
+            REAL.setItem("mg_hiking_data", JSON.stringify(empty));
+            mem = {};
+            vkey = key;
+            enterApp();
+            finish();
+          });
+        });
+      }).catch(function(){ el("lockErr").textContent = "암호를 설정하지 못했어요."; finish(); });
+      return;
+    }
+    deriveKey(el("pw").value, ub64(meta.salt), meta.iter).then(function(key){
+      return decJSON(key, meta.check).then(function(){
+        var data = null;
+        try{ data = JSON.parse(REAL.getItem("mg_hiking_data") || "null"); }catch(e){}
+        var p = (data && data.ct) ? decJSON(key, data) : Promise.resolve({});
+        return p.then(function(loaded){
+          mem = loaded || {};
+          vkey = key;
+          enterApp();
+          finish();
+        });
+      });
+    }).catch(function(){ el("lockErr").textContent = "암호가 맞지 않아요."; finish(); });
+  });
+}
+
+
+/* ════════════════ 시작 ════════════════ */
+(function(){
+  startLock();
+  var lb = el("lockBtn");
+  if(lb) lb.addEventListener("click", lockNow);
+  var vb = el("vaultBtn");
+  if(vb) vb.addEventListener("click", exportVault);
+  var wb = el("wipeBtn");
+  var wipeArmed = false;
+  if(wb) wb.addEventListener("click", function(){
+    if(!wipeArmed){
+      wipeArmed = true;
+      wb.textContent = "정말 모두 지울까요? 한 번 더 누르면 삭제돼요";
+      return;
+    }
+    try{ REAL.clear(); }catch(e){}
+    wb.textContent = "지웠어요. 잠시 후 새로 시작합니다";
+    setTimeout(function(){ location.reload(); }, 700);
+  });
+})();
+
+</script>
+
+<script>
+(function(){
+  try{
+    if(location.search.indexOf("_r=") >= 0) return;
+    var local = document.querySelector('meta[name="mg-build"]').content;
+    fetch("index.html?chk=" + Date.now(), {cache:"no-store"}).then(function(r){ return r.text(); }).then(function(t){
+      var m = t.match(/name="mg-build" content="([^"]+)"/);
+      if(m && m[1] !== local){ location.replace(location.pathname + "?_r=" + Date.now()); }
+    }).catch(function(){});
+  }catch(e){}
+})();
+</script>
+</body>
+</html>
