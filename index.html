@@ -838,7 +838,7 @@ body.locked .app-shell,body.locked .fab,body.locked .bottom-nav{display:none!imp
 .hero-lock{position:absolute;top:12px;right:12px;z-index:2;border:none;background:rgba(255,255,255,0.18);color:#fff;width:34px;height:34px;border-radius:11px;font-size:15px;cursor:pointer}
 
 </style>
-<meta name="mg-build" content="20261207234811">
+<meta name="mg-build" content="20261207234930">
 </head>
 <body>
 
@@ -2219,7 +2219,7 @@ function el(id){ return document.getElementById(id); }
     var rows = list.slice().sort(function(a, b) { return (b.date || '').localeCompare(a.date || ''); }).map(function(h) {
       var avg = scoreAverageOf(h);
       return '<div class="rep-row" data-hike-id="' + esc(h.id) + '">' +
-        '<span class="rep-day mono">' + esc((h.date || '').slice(8)) + '일</span>' +
+        '<span class="rep-day mono">' + (mo ? esc((h.date || '').slice(8)) + '일' : esc((h.date || '').slice(5, 7)) + '/' + esc((h.date || '').slice(8))) + '</span>' +
         '<span class="rep-mtn">' + esc(h.mountain || '이름 없는 산') + '</span>' +
         (h.dist ? '<span class="rep-meta mono">' + esc(h.dist) + 'km</span>' : '') +
         (avg ? '<span class="rep-star">★ ' + avg + '</span>' : '') +
@@ -2228,7 +2228,7 @@ function el(id){ return document.getElementById(id); }
 
     var body = document.getElementById('repBody');
     body.innerHTML = '<div class="rep-month">' + y + '년 ' + (mo ? mo + '월' : '전체') + '</div>' + kpis +
-      (rows ? '<div class="rep-list">' + rows + '</div>' : '<div class="empty-state" style="padding:14px;">이 달에는 산행 기록이 없어요.</div>');
+      (rows ? '<div class="rep-list">' + rows + '</div>' : '<div class="empty-state" style="padding:14px;">' + (mo ? '이 달에는 산행 기록이 없어요.' : '이 해에는 산행 기록이 없어요.') + '</div>');
     body.querySelectorAll('.rep-row[data-hike-id]').forEach(function(row) {
       row.addEventListener('click', function() {
         var id = row.getAttribute('data-hike-id');
@@ -2237,33 +2237,40 @@ function el(id){ return document.getElementById(id); }
       });
     });
 
-    var counts = {};
-    state.hikes.forEach(function(h) {
-      var k = (h.date || '').slice(0, 7);
-      if (k) counts[k] = (counts[k] || 0) + 1;
-    });
-    var maxC = 1;
-    for (var m2 = 1; m2 <= 12; m2++) {
-      var kk = y + '-' + String(m2).padStart(2, '0');
-      if ((counts[kk] || 0) > maxC) maxC = counts[kk];
-    }
-    var strip = '';
-    for (var m3 = 1; m3 <= 12; m3++) {
-      var k3 = y + '-' + String(m3).padStart(2, '0');
-      var c3 = counts[k3] || 0;
-      var hpx = Math.round((c3 / maxC) * 32) + 3;
-      strip += '<div class="rep-bar' + (m3 === mo ? ' on' : '') + '" data-rep-month="' + m3 + '" title="' + m3 + '월 · ' + c3 + '회">' +
-        '<i style="height:' + hpx + 'px"></i><span>' + m3 + '</span></div>';
-    }
+    var stripWrap = document.querySelector('.rep-strip-wrap');
     var stripBox = document.getElementById('repStrip');
-    stripBox.innerHTML = strip;
-    stripBox.querySelectorAll('[data-rep-month]').forEach(function(b) {
-      b.addEventListener('click', function() {
-        var mmv = Number(b.getAttribute('data-rep-month'));
-        state.reportYM = y + '-' + String(mmv).padStart(2, '0');
-        renderReport();
+    if (!mo) {
+      if (stripWrap) stripWrap.style.display = 'none';
+      if (stripBox) stripBox.innerHTML = '';
+    } else {
+      if (stripWrap) stripWrap.style.display = 'block';
+      var counts = {};
+      state.hikes.forEach(function(h) {
+        var k = (h.date || '').slice(0, 7);
+        if (k) counts[k] = (counts[k] || 0) + 1;
       });
-    });
+      var maxC = 1;
+      for (var m2 = 1; m2 <= 12; m2++) {
+        var kk = y + '-' + String(m2).padStart(2, '0');
+        if ((counts[kk] || 0) > maxC) maxC = counts[kk];
+      }
+      var strip = '';
+      for (var m3 = 1; m3 <= 12; m3++) {
+        var k3 = y + '-' + String(m3).padStart(2, '0');
+        var c3 = counts[k3] || 0;
+        var hpx = Math.round((c3 / maxC) * 32) + 3;
+        strip += '<div class="rep-bar' + (m3 === mo ? ' on' : '') + '" data-rep-month="' + m3 + '" title="' + m3 + '월 · ' + c3 + '회">' +
+          '<i style="height:' + hpx + 'px"></i><span>' + m3 + '</span></div>';
+      }
+      stripBox.innerHTML = strip;
+      stripBox.querySelectorAll('[data-rep-month]').forEach(function(b) {
+        b.addEventListener('click', function() {
+          var mmv = Number(b.getAttribute('data-rep-month'));
+          state.reportYM = y + '-' + String(mmv).padStart(2, '0');
+          renderReport();
+        });
+      });
+    }
 
     var totalEl = document.getElementById('repTotal');
     if (totalEl) {
