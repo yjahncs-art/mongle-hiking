@@ -837,7 +837,7 @@ body.locked .app-shell,body.locked .fab,body.locked .bottom-nav{display:none!imp
 .hero-lock{position:absolute;top:12px;right:12px;z-index:2;border:none;background:rgba(255,255,255,0.18);color:#fff;width:34px;height:34px;border-radius:11px;font-size:15px;cursor:pointer}
 
 </style>
-<meta name="mg-build" content="20261207233226">
+<meta name="mg-build" content="20261207234425">
 </head>
 <body>
 
@@ -2161,16 +2161,19 @@ function el(id){ return document.getElementById(id); }
     var ySel = document.getElementById('repYear');
     var mSel = document.getElementById('repMonth');
 
-    if (ySel && !ySel.options.length) {
+    if (ySel) {
       var nowY = new Date().getFullYear();
-      var minY = nowY;
+      var minY = 2000;
       state.hikes.forEach(function(h) {
         var hy = Number((h.date || '').slice(0, 4));
         if (hy && hy < minY) minY = hy;
       });
-      var optsY = '';
-      for (var yy = nowY; yy >= minY; yy--) optsY += '<option value="' + yy + '">' + yy + '년</option>';
-      ySel.innerHTML = optsY;
+      var lastOpt = ySel.options.length ? Number(ySel.options[ySel.options.length - 1].value) : null;
+      if (!ySel.options.length || lastOpt > minY || Number(ySel.options[0].value) !== nowY) {
+        var optsY = '';
+        for (var yy = nowY; yy >= minY; yy--) optsY += '<option value="' + yy + '">' + yy + '년</option>';
+        ySel.innerHTML = optsY;
+      }
     }
     if (mSel && !mSel.options.length) {
       var optsM = '';
