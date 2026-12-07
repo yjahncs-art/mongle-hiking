@@ -837,7 +837,7 @@ body.locked .app-shell,body.locked .fab,body.locked .bottom-nav{display:none!imp
 .hero-lock{position:absolute;top:12px;right:12px;z-index:2;border:none;background:rgba(255,255,255,0.18);color:#fff;width:34px;height:34px;border-radius:11px;font-size:15px;cursor:pointer}
 
 </style>
-<meta name="mg-build" content="20261207234425">
+<meta name="mg-build" content="20261207234610">
 </head>
 <body>
 
@@ -2163,15 +2163,16 @@ function el(id){ return document.getElementById(id); }
 
     if (ySel) {
       var nowY = new Date().getFullYear();
+      var topY = nowY + 10;
       var minY = 2000;
       state.hikes.forEach(function(h) {
         var hy = Number((h.date || '').slice(0, 4));
         if (hy && hy < minY) minY = hy;
       });
       var lastOpt = ySel.options.length ? Number(ySel.options[ySel.options.length - 1].value) : null;
-      if (!ySel.options.length || lastOpt > minY || Number(ySel.options[0].value) !== nowY) {
+      if (!ySel.options.length || lastOpt > minY || Number(ySel.options[0].value) !== topY) {
         var optsY = '';
-        for (var yy = nowY; yy >= minY; yy--) optsY += '<option value="' + yy + '">' + yy + '년</option>';
+        for (var yy = topY; yy >= minY; yy--) optsY += '<option value="' + yy + '">' + yy + '년</option>';
         ySel.innerHTML = optsY;
       }
     }
